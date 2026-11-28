@@ -12,6 +12,9 @@ env:
 
 jobs:
   build_wasi_sdk:
+    # Apply the policy floor to old SDK toolchains, including compiler probes.
+    env:
+      CMAKE_POLICY_VERSION_MINIMUM: "3.5"
     strategy:
       matrix:
         BUILD_TYPE: [Release, Debug, RelWithDebInfo, MinSizeRel]
