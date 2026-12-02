@@ -93,6 +93,22 @@ glm_inv_tr_neon(mat4 mat) {
   r1   = vmat.val[1];
   r2   = vmat.val[2];
 
+#if CGLM_ARM64
+  x0 = vmulq_laneq_f32(r2, r2, 3);
+  x0 = vfmaq_laneq_f32(x0, r1, r1, 3);
+  x0 = vfmaq_laneq_f32(x0, r0, r0, 3);
+  x0 = vnegq_f32(x0);
+
+  r0 = vsetq_lane_f32(0.0f, r0, 3);
+  r1 = vsetq_lane_f32(0.0f, r1, 3);
+  r2 = vsetq_lane_f32(0.0f, r2, 3);
+  x0 = vsetq_lane_f32(1.0f, x0, 3);
+
+  glmm_store(mat[0], r0);
+  glmm_store(mat[1], r1);
+  glmm_store(mat[2], r2);
+  glmm_store(mat[3], x0);
+#else
   x0 = glmm_fmadd(r0, glmm_splat_w(r0),
                   glmm_fmadd(r1, glmm_splat_w(r1),
                              vmulq_f32(r2, glmm_splat_w(r2))));
@@ -107,14 +123,7 @@ glm_inv_tr_neon(mat4 mat) {
   mat[1][3] = 0.0f;
   mat[2][3] = 0.0f;
   mat[3][3] = 1.0f;
-
-  /* TODO: ?
-  zo   = vget_high_f32(r3);
-  vst1_lane_f32(&mat[0][3], zo, 0);
-  vst1_lane_f32(&mat[1][3], zo, 0);
-  vst1_lane_f32(&mat[2][3], zo, 0);
-  vst1_lane_f32(&mat[3][3], zo, 1);
-  */
+#endif
 }
 
 #endif
