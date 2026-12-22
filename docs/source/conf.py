@@ -20,6 +20,30 @@
 # import sys
 # sys.path.insert(0, os.path.abspath('.'))
 
+import subprocess
+from pathlib import Path
+
+# -- Generate Doxygen XML automatically on build --------
+def cglm_gen_xml(app):
+    doxyfile_input = Path('%s/Doxyfile.in' % (app.srcdir))
+    doxyfile_output = Path('%s/Doxyfile' % (app.outdir))
+
+    replace_values = {
+        "@PROJECT_NAME@" : '%s' % (project),
+        "@XML_OUTPUT@" : '%s' % (app.outdir),
+        "@PROJECT_ROOT@" : '%s/..' % (app.srcdir),
+    }
+
+    data = doxyfile_input.read_text(encoding="utf-8")
+
+    for key, value in replace_values.items():
+        data = data.replace(key, value)
+
+    doxyfile_output.write_text(data, encoding="utf-8")
+    subprocess.run(["doxygen", "Doxyfile"], cwd=app.outdir, check=True)
+
+def setup(app):
+    app.connect("builder-inited", cglm_gen_xml)
 
 # -- General configuration ------------------------------------------------
 
