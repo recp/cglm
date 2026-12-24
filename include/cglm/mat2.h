@@ -36,6 +36,7 @@
 
 #include "common.h"
 #include "vec2.h"
+#include "vec4.h"
 
 #ifdef CGLM_SSE_FP
 #  include "simd/sse2/mat2.h"
