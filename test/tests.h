@@ -383,6 +383,7 @@ TEST_DECLARE(glmc_perlin_vec2)
 
 /* utils */
 TEST_DECLARE(clamp)
+TEST_DECLARE(sign)
 
 /* euler */
 TEST_DECLARE(glm_euler_xyz_quat_rh) 
@@ -1610,6 +1611,7 @@ TEST_LIST {
   
   /* utils */
   TEST_ENTRY(clamp)
+  TEST_ENTRY(sign)
 
   /* euler */
   TEST_ENTRY(glm_euler_xyz_quat_rh) 
