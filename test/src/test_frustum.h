@@ -194,3 +194,37 @@ TEST_IMPL(GLM_PREFIX, frustum_box) {
 
   TEST_SUCCESS
 }
+
+TEST_IMPL(GLM_PREFIX, frustum_infinite) {
+  mat4 proj[4], inv;
+  vec4 planes[6], corners[8], v;
+  int  i, j;
+
+  glm_perspective_infinite_rh_no(1.0f, 2.0f, 0.5f, proj[0]);
+  glm_perspective_infinite_rh_zo(1.0f, 2.0f, 0.5f, proj[1]);
+  glm_perspective_infinite_lh_no(1.0f, 2.0f, 0.5f, proj[2]);
+  glm_perspective_infinite_lh_zo(1.0f, 2.0f, 0.5f, proj[3]);
+
+  for (i = 0; i < 4; i++) {
+    glm_mat4_inv(proj[i], inv);
+    if (i & 1) {
+      GLM(frustum_planes_zo)(proj[i], planes);
+      GLM(frustum_corners_zo)(inv, corners);
+    } else {
+      GLM(frustum_planes_no)(proj[i], planes);
+      GLM(frustum_corners_no)(inv, corners);
+    }
+
+    ASSERTIFY(test_assert_vec4_eq(planes[GLM_FAR], GLM_VEC4_ZERO))
+    for (j = 0; j < 4; j++) {
+      ASSERT(test_eq(corners[j][3], 1.0f))
+      ASSERT(test_eq(corners[j + 4][3], 0.0f))
+      glm_mat4_mulv(proj[i], corners[j + 4], v);
+      ASSERT(test_eq(v[0] / v[3], j < 2 ? -1.0f : 1.0f))
+      ASSERT(test_eq(v[1] / v[3], j == 1 || j == 2 ? 1.0f : -1.0f))
+      ASSERT(test_eq(v[2] / v[3], 1.0f))
+    }
+  }
+
+  TEST_SUCCESS
+}

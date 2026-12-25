@@ -127,7 +127,8 @@ void
 glm_frustum_corners_from_clip(CGLM_CONST mat4 invMat,
                               CGLM_CONST vec4 csCoords[8],
                               vec4 dest[8]) {
-  vec4 c[8];
+  vec4 c[8], w, ones = GLM_VEC4_ONE_INIT;
+  int  i;
 
   glm_mat4_mulv(invMat, csCoords[0], c[0]);
   glm_mat4_mulv(invMat, csCoords[1], c[1]);
@@ -138,14 +139,18 @@ glm_frustum_corners_from_clip(CGLM_CONST mat4 invMat,
   glm_mat4_mulv(invMat, csCoords[6], c[6]);
   glm_mat4_mulv(invMat, csCoords[7], c[7]);
 
-  glm_vec4_scale(c[0], 1.0f / c[0][3], dest[0]);
-  glm_vec4_scale(c[1], 1.0f / c[1][3], dest[1]);
-  glm_vec4_scale(c[2], 1.0f / c[2][3], dest[2]);
-  glm_vec4_scale(c[3], 1.0f / c[3][3], dest[3]);
-  glm_vec4_scale(c[4], 1.0f / c[4][3], dest[4]);
-  glm_vec4_scale(c[5], 1.0f / c[5][3], dest[5]);
-  glm_vec4_scale(c[6], 1.0f / c[6][3], dest[6]);
-  glm_vec4_scale(c[7], 1.0f / c[7][3], dest[7]);
+  for (i = 0; i < 8; i += 4) {
+    w[0] = c[i][3] == 0.0f ? 1.0f : c[i][3];
+    w[1] = c[i + 1][3] == 0.0f ? 1.0f : c[i + 1][3];
+    w[2] = c[i + 2][3] == 0.0f ? 1.0f : c[i + 2][3];
+    w[3] = c[i + 3][3] == 0.0f ? 1.0f : c[i + 3][3];
+
+    glm_vec4_div(ones, w, w);
+    glm_vec4_scale(c[i], w[0], dest[i]);
+    glm_vec4_scale(c[i + 1], w[1], dest[i + 1]);
+    glm_vec4_scale(c[i + 2], w[2], dest[i + 2]);
+    glm_vec4_scale(c[i + 3], w[3], dest[i + 3]);
+  }
 }
 
 CGLM_INLINE

@@ -10,6 +10,11 @@ The default is **NO** ([-1, 1]). Define ``CGLM_FORCE_DEPTH_ZERO_TO_ONE``
 before including cglm for **ZO** ([0, 1]). Both ranges work with left-handed
 and right-handed matrices.
 
+For an infinite projection the far plane has zero coefficients. Corners
+with zero homogeneous W remain directions at infinity. Use a finite
+projection for ``glm_frustum_box``, ``glm_frustum_center`` and
+``glm_frustum_corners_at``, which require finite positions.
+
 Use the ``_no`` or ``_zo`` functions to select the range for a specific matrix.
 The generic ``glmc_`` functions use the library's build configuration.
 
