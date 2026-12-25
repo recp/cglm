@@ -177,3 +177,65 @@ TEST_IMPL(GLM_PREFIX, camera_direction) {
 
   TEST_SUCCESS
 }
+
+TEST_IMPL(GLM_PREFIX, camera_bounds) {
+  mat4  m;
+  float n, f, t, b, l, r;
+  float d[6];
+
+  GLM(frustum)(-1.0f, 3.0f, -3.0f, 1.0f, 2.0f, 10.0f, m);
+  GLM(persp_decomp)(m, &n, &f, &t, &b, &l, &r);
+  ASSERT(test_eq(n, 2.0f) && test_eq(f, 10.0f))
+  ASSERT(test_eq(l, -1.0f) && test_eq(r, 3.0f))
+  ASSERT(test_eq(b, -3.0f) && test_eq(t, 1.0f))
+
+  GLM(persp_decomp_x)(m, &d[4], &d[5]);
+  GLM(persp_decomp_y)(m, &d[2], &d[3]);
+  GLM(persp_decomp_z)(m, &d[0], &d[1]);
+  ASSERT(test_eq(d[0], n) && test_eq(d[1], f))
+  ASSERT(test_eq(d[2], t) && test_eq(d[3], b))
+  ASSERT(test_eq(d[4], l) && test_eq(d[5], r))
+
+  GLM(perspective_resize)(1.5f, m);
+  ASSERT(test_eq(GLM(persp_aspect)(m), 1.5f))
+  GLM(persp_decomp_near)(m, &n);
+  GLM(persp_decomp_far)(m, &f);
+  ASSERT(test_eq(n, 2.0f) && test_eq(f, 10.0f))
+
+  TEST_SUCCESS
+}
+
+TEST_IMPL(GLM_PREFIX, camera_ortho) {
+  mat4 m, expected;
+  vec3 box[2] = {{-1.0f, -3.0f, 2.0f}, {3.0f, 1.0f, 10.0f}};
+
+#if CGLM_CONFIG_CLIP_CONTROL & CGLM_CLIP_CONTROL_RH_BIT
+  box[0][2] = -10.0f;
+  box[1][2] = -2.0f;
+#endif
+
+  GLM(ortho_aabb)(box, m);
+  GLM(ortho)(-1, 3, -3, 1, 2, 10, expected);
+  ASSERTIFY(test_assert_mat4_eq(m, expected))
+  GLM(ortho_aabb_p)(box, 1.0f, m);
+  GLM(ortho)(-2, 4, -4, 2, 1, 11, expected);
+  ASSERTIFY(test_assert_mat4_eq(m, expected))
+  GLM(ortho_aabb_pz)(box, 1.0f, m);
+  GLM(ortho)(-1, 3, -3, 1, 1, 11, expected);
+  ASSERTIFY(test_assert_mat4_eq(m, expected))
+
+  GLM(ortho_default)(0.5f, m);
+  GLM(ortho)(-1, 1, -2, 2, -100, 100, expected);
+  ASSERTIFY(test_assert_mat4_eq(m, expected))
+  GLM(ortho_default)(2.0f, m);
+  GLM(ortho)(-2, 2, -1, 1, -100, 100, expected);
+  ASSERTIFY(test_assert_mat4_eq(m, expected))
+  GLM(ortho_default_s)(0.5f, 3.0f, m);
+  GLM(ortho)(-3, 3, -6, 6, -103, 103, expected);
+  ASSERTIFY(test_assert_mat4_eq(m, expected))
+  GLM(ortho_default_s)(2.0f, 3.0f, m);
+  GLM(ortho)(-6, 6, -3, 3, -103, 103, expected);
+  ASSERTIFY(test_assert_mat4_eq(m, expected))
+
+  TEST_SUCCESS
+}
