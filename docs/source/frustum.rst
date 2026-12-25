@@ -184,14 +184,12 @@ Functions documentation
 
 .. c:function:: void  glm_frustum_corners_at(vec4  corners[8], float splitDist, float farDist, vec4  planeCorners[4])
 
-    | finds planes corners which is between near and far planes (parallel)
-
-    this will be helpful if you want to split a frustum e.g. CSM/PSSM. This will
-    find planes' corners but you will need to one more plane.
-    Actually you have it, it is near, far or created previously with this func ;)
+    Interpolates each near-to-far edge at ``splitDist / farDist``.
+    To split at a view distance ``d`` measured from the camera, pass
+    ``d - zNear`` and ``zFar - zNear`` for the two distances.
 
     Parameters:
-      | *[in]*   **corners**       frustum corners
-      | *[in]*   **splitDist**     split distance
-      | *[in]*   **farDist**       far distance (zFar)
-      | *[out]*  **planeCorners**  plane corners [LB, LT, RT, RB]
+      | *[in]*  **corners**       frustum corners
+      | *[in]*  **splitDist**     distance from the near plane to the split
+      | *[in]*  **farDist**       distance between the near and far planes
+      | *[out]* **planeCorners**  four corners in LB, LT, RT, RB order

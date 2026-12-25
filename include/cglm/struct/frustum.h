@@ -159,15 +159,11 @@ glms_frustum_box(vec4s corners[8], mat4s m, vec3s box[2]) {
 }
 
 /*!
- * @brief finds planes corners which is between near and far planes (parallel)
+ * @brief interpolates the four edges at splitDist / farDist
  *
- * this will be helpful if you want to split a frustum e.g. CSM/PSSM. This will
- * find planes' corners but you will need to one more plane.
- * Actually you have it, it is near, far or created previously with this func ;)
- *
- * @param[in]  corners view  frustum corners
- * @param[in]  splitDist     split distance
- * @param[in]  farDist       far distance (zFar)
+ * @param[in]  corners       view frustum corners
+ * @param[in]  splitDist     distance from the near plane to the split
+ * @param[in]  farDist       distance between the near and far planes
  * @param[out] planeCorners  plane corners [LB, LT, RT, RB]
  */
 CGLM_INLINE
@@ -181,7 +177,7 @@ glms_frustum_corners_at(vec4s corners[8],
 
   glms_vec4_(unpack)(rawCorners, corners, 8);
   glm_frustum_corners_at(rawCorners, splitDist, farDist, rawPlaneCorners);
-  glms_vec4_(pack)(planeCorners, rawPlaneCorners, 8);
+  glms_vec4_(pack)(planeCorners, rawPlaneCorners, 4);
 }
 
 #endif /* cglms_frustums_h */

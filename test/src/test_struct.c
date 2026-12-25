@@ -9,7 +9,7 @@
 
 TEST_IMPL(frustums_clipspace) {
   mat4s m = GLMS_MAT4_IDENTITY_INIT;
-  vec4s planes[6], corners[8];
+  vec4s planes[6], corners[8], split[4];
   vec4  lb = GLMS_CSCOORD_LBN;
 
   glms_frustum_planes_no(m, planes);
@@ -21,6 +21,10 @@ TEST_IMPL(frustums_clipspace) {
   glms_frustum_corners_zo(m, corners);
   ASSERT(test_eq(planes[GLM_NEAR].raw[3], 0.0f))
   ASSERT(test_eq(corners[GLM_LBN].raw[2], 0.0f))
+
+  glms_frustum_corners_at(corners, 1.0f, 2.0f, split);
+  ASSERT(test_eq(split[GLM_LBN].raw[2], 0.5f))
+  ASSERT(test_eq(split[GLM_RBN].raw[2], 0.5f))
 
   glms_frustum_planes(m, planes);
   glms_frustum_corners(m, corners);

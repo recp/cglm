@@ -76,9 +76,9 @@ TEST_IMPL(GLM_PREFIX, ortho_aabb_lh) {
 }
 
 TEST_IMPL(GLM_PREFIX, frustum_clipspace) {
-  mat4 proj[8], inv;
-  vec4 planes[6], corners[8], v;
-  vec3 box[2] = {{-0.1f, -0.1f, 0.0f}, {0.1f, 0.1f, 0.0f}};
+  mat4  proj[8], inv;
+  vec4  planes[6], corners[8], split[4], v;
+  vec3  box[2] = {{-0.1f, -0.1f, 0.0f}, {0.1f, 0.1f, 0.0f}};
   float x[] = {-1.0f, -1.0f,  1.0f,  1.0f};
   float y[] = {-1.0f,  1.0f,  1.0f, -1.0f};
   float sign, z;
@@ -119,6 +119,14 @@ TEST_IMPL(GLM_PREFIX, frustum_clipspace) {
     ASSERT(glm_aabb_frustum(box, planes))
     box[0][2] = box[1][2] = sign * 11.0f;
     ASSERT(!glm_aabb_frustum(box, planes))
+
+    GLM(frustum_corners_at)(corners, 4.0f, 8.0f, split);
+    for (j = 0; j < 4; j++) {
+      ASSERT(test_eq(split[j][2], sign * 6.0f))
+      glm_mat4_mulv(proj[i], split[j], v);
+      ASSERT(test_eq(v[0] / v[3], x[j]))
+      ASSERT(test_eq(v[1] / v[3], y[j]))
+    }
 
     for (j = 0; j < 8; j++) {
       z = j >= 4 ? 1.0f : (zo ? 0.0f : -1.0f);
