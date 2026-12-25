@@ -16,6 +16,13 @@ glmc_unprojecti_no(const vec3 pos, CGLM_CONST mat4 invMat, const vec4 vp, vec3 d
 
 CGLM_EXPORT
 void
+glmc_unproject_no(const vec3 pos, CGLM_CONST mat4 m,
+                  const vec4 vp, vec3 dest) {
+  glm_unproject_no(pos, m, vp, dest);
+}
+
+CGLM_EXPORT
+void
 glmc_project_no(const vec3 pos, CGLM_CONST mat4 m, const vec4 vp, vec3 dest) {
   glm_project_no(pos, m, vp, dest);
 }

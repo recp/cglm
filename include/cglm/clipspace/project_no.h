@@ -54,6 +54,16 @@ glm_unprojecti_no(const vec3 pos, CGLM_CONST mat4 invMat, const vec4 vp, vec3 de
   glm_vec3(v, dest);
 }
 
+CGLM_INLINE
+void
+glm_unproject_no(const vec3 pos, CGLM_CONST mat4 m,
+                 const vec4 vp, vec3 dest) {
+  mat4 inv;
+
+  glm_mat4_inv(m, inv);
+  glm_unprojecti_no(pos, inv, vp, dest);
+}
+
 /*!
  * @brief map object coordinates to window coordinates
  *

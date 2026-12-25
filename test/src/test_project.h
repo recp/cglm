@@ -146,3 +146,39 @@ TEST_IMPL(GLM_PREFIX, pickmatrix) {
 
   TEST_SUCCESS
 }
+
+TEST_IMPL(GLM_PREFIX, project_clipspace) {
+  mat4 proj[4], inv;
+  vec4 vp = {13.0f, 27.0f, 640.0f, 320.0f};
+  vec3 pos = {0.0f, -1.0f, 0.0f}, p, v;
+  vec3 window = {173.0f, 227.0f, 0.625f};
+  int  i;
+
+  glm_frustum_rh_no(-1, 3, -3, 1, 2, 10, proj[0]);
+  glm_frustum_rh_zo(-1, 3, -3, 1, 2, 10, proj[1]);
+  glm_frustum_lh_no(-1, 3, -3, 1, 2, 10, proj[2]);
+  glm_frustum_lh_zo(-1, 3, -3, 1, 2, 10, proj[3]);
+
+  for (i = 0; i < 4; i++) {
+    pos[2] = i < 2 ? -4.0f : 4.0f;
+    glm_mat4_inv(proj[i], inv);
+    if (i & 1) {
+      GLM(project_zo)(pos, proj[i], vp, p);
+      ASSERT(test_eq(GLM(project_z_zo)(pos, proj[i]), window[2]))
+      GLM(unproject_zo)(window, proj[i], vp, v);
+      ASSERTIFY(test_assert_vec3_eq(v, pos))
+      GLM(unprojecti_zo)(window, inv, vp, v);
+    } else {
+      GLM(project_no)(pos, proj[i], vp, p);
+      ASSERT(test_eq(GLM(project_z_no)(pos, proj[i]), window[2]))
+      GLM(unproject_no)(window, proj[i], vp, v);
+      ASSERTIFY(test_assert_vec3_eq(v, pos))
+      GLM(unprojecti_no)(window, inv, vp, v);
+    }
+
+    ASSERTIFY(test_assert_vec3_eq(v, pos))
+    ASSERTIFY(test_assert_vec3_eq(p, window))
+  }
+
+  TEST_SUCCESS
+}

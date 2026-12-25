@@ -19,6 +19,11 @@ glmc_unprojecti_zo(const vec3 pos, CGLM_CONST mat4 invMat, const vec4 vp, vec3 d
 
 CGLM_EXPORT
 void
+glmc_unproject_zo(const vec3 pos, CGLM_CONST mat4 m,
+                  const vec4 vp, vec3 dest);
+
+CGLM_EXPORT
+void
 glmc_project_zo(const vec3 pos, CGLM_CONST mat4 m, const vec4 vp, vec3 dest);
 
 CGLM_EXPORT

@@ -351,3 +351,27 @@ TEST_IMPL(quats_camera) {
 
   TEST_SUCCESS
 }
+
+TEST_IMPL(projects_clipspace) {
+  mat4s m = GLMS_MAT4_IDENTITY_INIT;
+  vec4s vp = {{13.0f, 27.0f, 640.0f, 320.0f}};
+  vec3s p = {{333.0f, 187.0f, 0.25f}}, v, r;
+
+  v = glms_unproject_no(p, m, vp);
+  ASSERT(test_eq(v.raw[2], -0.5f))
+  r = glms_unprojecti_no(p, m, vp);
+  ASSERTIFY(test_assert_vec3_eq(v.raw, r.raw))
+  r = glms_project_no(v, m, vp);
+  ASSERTIFY(test_assert_vec3_eq(r.raw, p.raw))
+  ASSERT(test_eq(glms_project_z_no(v, m), p.raw[2]))
+
+  v = glms_unproject_zo(p, m, vp);
+  ASSERT(test_eq(v.raw[2], 0.25f))
+  r = glms_unprojecti_zo(p, m, vp);
+  ASSERTIFY(test_assert_vec3_eq(v.raw, r.raw))
+  r = glms_project_zo(v, m, vp);
+  ASSERTIFY(test_assert_vec3_eq(r.raw, p.raw))
+  ASSERT(test_eq(glms_project_z_zo(v, m), p.raw[2]))
+
+  TEST_SUCCESS
+}

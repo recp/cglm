@@ -8,6 +8,7 @@
 /*
  Functions:
    CGLM_INLINE vec3s glms_unprojecti_no(vec3s pos, mat4s invMat, vec4s vp)
+   CGLM_INLINE vec3s glms_unproject_no(vec3s pos, mat4s m, vec4s vp)
    CGLM_INLINE vec3s glms_project_no(vec3s pos, mat4s m, vec4s vp)
    CGLM_INLINE float glms_project_z_no(vec3s v, mat4s m)
  */
@@ -53,6 +54,14 @@ vec3s
 glms_unprojecti_no(vec3s pos, mat4s invMat, vec4s vp) {
   vec3s dest;
   glm_unprojecti_no(pos.raw, invMat.raw, vp.raw, dest.raw);
+  return dest;
+}
+
+CGLM_INLINE
+vec3s
+glms_unproject_no(vec3s pos, mat4s m, vec4s vp) {
+  vec3s dest;
+  glm_unproject_no(pos.raw, m.raw, vp.raw, dest.raw);
   return dest;
 }
 

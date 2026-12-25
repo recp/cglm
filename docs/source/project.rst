@@ -5,6 +5,11 @@ Project / UnProject
 
 Header: cglm/project.h
 
+Use ``glm_unproject_no`` for a matrix with [-1, 1] clip depth and
+``glm_unproject_zo`` for [0, 1]. Both accept window depth in [0, 1].
+When reusing an inverse matrix, call ``glm_unprojecti_no`` or
+``glm_unprojecti_zo`` to avoid repeating the inversion.
+
 Viewport is required as *vec4* **[X, Y, Width, Height]** but this doesn't mean
 that you should store it as **vec4**. You can convert your data representation
 to vec4 before passing it to related functions.

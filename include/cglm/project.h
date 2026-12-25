@@ -88,9 +88,11 @@ glm_unprojecti(const vec3 pos, CGLM_CONST mat4 invMat, const vec4 vp, vec3 dest)
 CGLM_INLINE
 void
 glm_unproject(const vec3 pos, CGLM_CONST mat4 m, const vec4 vp, vec3 dest) {
-  mat4 inv;
-  glm_mat4_inv(m, inv);
-  glm_unprojecti(pos, inv, vp, dest);
+#if CGLM_CONFIG_CLIP_CONTROL & CGLM_CLIP_CONTROL_ZO_BIT
+  glm_unproject_zo(pos, m, vp, dest);
+#else
+  glm_unproject_no(pos, m, vp, dest);
+#endif
 }
 
 /*!
