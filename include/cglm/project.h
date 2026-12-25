@@ -12,7 +12,6 @@
 #include "vec3.h"
 #include "vec4.h"
 #include "mat4.h"
-#include "affine.h"
 
 #ifndef CGLM_CLIPSPACE_INCLUDE_ALL
 #  if CGLM_CONFIG_CLIP_CONTROL & CGLM_CLIP_CONTROL_ZO_BIT
@@ -155,14 +154,14 @@ glm_pickmatrix(const vec2 center, const vec2 size, const vec4 vp, mat4 dest) {
 
   if (size[0] <= 0.0f || size[1] <= 0.0f)
     return;
-
+  
   /* Translate and scale the picked region to the entire window */
   v[0] = (vp[2] - 2.0f * (center[0] - vp[0])) / size[0];
   v[1] = (vp[3] - 2.0f * (center[1] - vp[1])) / size[1];
   v[2] = 0.0f;
 
   glm_translate_make(res, v);
-
+  
   v[0] = vp[2] / size[0];
   v[1] = vp[3] / size[1];
   v[2] = 1.0f;
