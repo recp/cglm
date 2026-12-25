@@ -109,6 +109,10 @@ TEST_DECLARE(glm_rotated2d)
 TEST_DECLARE(glm_scaled2d)
 TEST_DECLARE(glm_scaled2d_uni)
 
+/* aabb */
+TEST_DECLARE(glm_aabb_transform)
+TEST_DECLARE(glmc_aabb_transform)
+
 /* aabb2d */
 TEST_DECLARE(glm_aabb2d_sizev)
 
@@ -1335,6 +1339,10 @@ TEST_LIST {
   TEST_ENTRY(glm_rotated2d)
   TEST_ENTRY(glm_scaled2d)
   TEST_ENTRY(glm_scaled2d_uni)
+
+  /* aabb */
+  TEST_ENTRY(glm_aabb_transform)
+  TEST_ENTRY(glmc_aabb_transform)
 
   /* aabb2d */
   TEST_ENTRY(glm_aabb2d_sizev)
