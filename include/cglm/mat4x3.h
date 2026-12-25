@@ -24,6 +24,7 @@
 #define cglm_mat4x3_h
 
 #include "common.h"
+#include "vec3.h"
 
 #define GLM_MAT4X3_ZERO_INIT {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, \
                               {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}}

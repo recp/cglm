@@ -24,6 +24,7 @@
 #define cglm_mat3x2_h
 
 #include "common.h"
+#include "vec2.h"
 
 #define GLM_MAT3X2_ZERO_INIT {{0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}}
 
