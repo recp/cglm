@@ -154,3 +154,26 @@ TEST_IMPL(GLM_PREFIX, perspective_infinite) {
 
   TEST_SUCCESS
 }
+
+TEST_IMPL(GLM_PREFIX, camera_direction) {
+  mat4 m, expected;
+  vec3 eye = {33554432.0f, 33554432.0f, 33554432.0f};
+  vec3 dir = {0.0f, 0.0f, 1.0f};
+  vec3 v;
+  int  i;
+
+  GLM(look)(eye, dir, GLM_YUP, m);
+  GLM(lookat)(GLM_VEC3_ZERO, dir, GLM_YUP, expected);
+  for (i = 0; i < 3; i++)
+    ASSERTIFY(test_assert_vec4_eq(m[i], expected[i]))
+
+  glm_mat4_mulv3(m, eye, 1.0f, v);
+  ASSERTIFY(test_assert_vec3_eq(v, GLM_VEC3_ZERO))
+
+  GLM(look_anyup)(eye, dir, m);
+  ASSERT(test_eq(glm_vec3_norm(m[2]), 1.0f))
+  glm_mat4_mulv3(m, eye, 1.0f, v);
+  ASSERTIFY(test_assert_vec3_eq(v, GLM_VEC3_ZERO))
+
+  TEST_SUCCESS
+}

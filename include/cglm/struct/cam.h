@@ -363,6 +363,60 @@ glms_perspective_resize(mat4s proj, float aspect) {
 #endif
 }
 
+#if defined(CGLM_CLIPSPACE_INCLUDE_ALL) \
+ || (CGLM_CONFIG_CLIP_CONTROL & CGLM_CLIP_CONTROL_RH_BIT)
+CGLM_INLINE
+mat4s
+glms_lookat_rh(vec3s eye, vec3s center, vec3s up) {
+  mat4s dest;
+  glm_lookat_rh(eye.raw, center.raw, up.raw, dest.raw);
+  return dest;
+}
+
+CGLM_INLINE
+mat4s
+glms_look_rh(vec3s eye, vec3s dir, vec3s up) {
+  mat4s dest;
+  glm_look_rh(eye.raw, dir.raw, up.raw, dest.raw);
+  return dest;
+}
+
+CGLM_INLINE
+mat4s
+glms_look_anyup_rh(vec3s eye, vec3s dir) {
+  mat4s dest;
+  glm_look_anyup_rh(eye.raw, dir.raw, dest.raw);
+  return dest;
+}
+#endif
+
+#if defined(CGLM_CLIPSPACE_INCLUDE_ALL) \
+ || (CGLM_CONFIG_CLIP_CONTROL & CGLM_CLIP_CONTROL_LH_BIT)
+CGLM_INLINE
+mat4s
+glms_lookat_lh(vec3s eye, vec3s center, vec3s up) {
+  mat4s dest;
+  glm_lookat_lh(eye.raw, center.raw, up.raw, dest.raw);
+  return dest;
+}
+
+CGLM_INLINE
+mat4s
+glms_look_lh(vec3s eye, vec3s dir, vec3s up) {
+  mat4s dest;
+  glm_look_lh(eye.raw, dir.raw, up.raw, dest.raw);
+  return dest;
+}
+
+CGLM_INLINE
+mat4s
+glms_look_anyup_lh(vec3s eye, vec3s dir) {
+  mat4s dest;
+  glm_look_anyup_lh(eye.raw, dir.raw, dest.raw);
+  return dest;
+}
+#endif
+
 /*!
  * @brief set up view matrix
  *

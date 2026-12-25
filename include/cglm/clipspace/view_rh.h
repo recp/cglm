@@ -25,17 +25,16 @@
  *       the eye point to the reference point
  *
  * @param[in]  eye    eye vector
- * @param[in]  center center vector
+ * @param[in]  dir    direction vector
  * @param[in]  up     up vector
  * @param[out] dest   result matrix
  */
 CGLM_INLINE
 void
-glm_lookat_rh(const vec3 eye, const vec3 center, const vec3 up, mat4 dest) {
+glm_look_rh(const vec3 eye, const vec3 dir, const vec3 up, mat4 dest) {
   CGLM_ALIGN(8) vec3 f, u, s;
 
-  glm_vec3_sub(center, eye, f);
-  glm_vec3_normalize(f);
+  glm_vec3_normalize_to(dir, f);
 
   glm_vec3_crossn(f, up, s);
   glm_vec3_cross(s, f, u);
@@ -59,23 +58,21 @@ glm_lookat_rh(const vec3 eye, const vec3 center, const vec3 up, mat4 dest) {
 /*!
  * @brief set up view matrix with right handed coordinate system.
  *
- * convenient wrapper for lookat: if you only have direction not target self
- * then this might be useful. Because you need to get target from direction.
- *
  * NOTE: The UP vector must not be parallel to the line of sight from
  *       the eye point to the reference point
  *
  * @param[in]  eye    eye vector
- * @param[in]  dir    direction vector
+ * @param[in]  center center vector
  * @param[in]  up     up vector
  * @param[out] dest   result matrix
  */
 CGLM_INLINE
 void
-glm_look_rh(const vec3 eye, const vec3 dir, const vec3 up, mat4 dest) {
-  CGLM_ALIGN(8) vec3 target;
-  glm_vec3_add(eye, dir, target);
-  glm_lookat_rh(eye, target, up, dest);
+glm_lookat_rh(const vec3 eye, const vec3 center, const vec3 up, mat4 dest) {
+  CGLM_ALIGN(8) vec3 dir;
+
+  glm_vec3_sub(center, eye, dir);
+  glm_look_rh(eye, dir, up, dest);
 }
 
 /*!

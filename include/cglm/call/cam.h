@@ -88,6 +88,30 @@ glmc_perspective_resize(float aspect, mat4 proj);
 
 CGLM_EXPORT
 void
+glmc_lookat_rh(const vec3 eye, const vec3 center, const vec3 up, mat4 dest);
+
+CGLM_EXPORT
+void
+glmc_look_rh(const vec3 eye, const vec3 dir, const vec3 up, mat4 dest);
+
+CGLM_EXPORT
+void
+glmc_look_anyup_rh(const vec3 eye, const vec3 dir, mat4 dest);
+
+CGLM_EXPORT
+void
+glmc_lookat_lh(const vec3 eye, const vec3 center, const vec3 up, mat4 dest);
+
+CGLM_EXPORT
+void
+glmc_look_lh(const vec3 eye, const vec3 dir, const vec3 up, mat4 dest);
+
+CGLM_EXPORT
+void
+glmc_look_anyup_lh(const vec3 eye, const vec3 dir, mat4 dest);
+
+CGLM_EXPORT
+void
 glmc_lookat(const vec3 eye, const vec3 center, const vec3 up, mat4 dest);
 
 CGLM_EXPORT

@@ -7,6 +7,8 @@
 
 #include "../include/cglm/cglm.h"
 #include "../include/cglm/call.h"
+#include "../include/cglm/clipspace/view_lh.h"
+#include "../include/cglm/clipspace/view_rh.h"
 
 CGLM_EXPORT
 void
@@ -90,6 +92,42 @@ CGLM_EXPORT
 void
 glmc_perspective_resize(float aspect, mat4 proj) {
   glm_perspective_resize(aspect, proj);
+}
+
+CGLM_EXPORT
+void
+glmc_lookat_rh(const vec3 eye, const vec3 center, const vec3 up, mat4 dest) {
+  glm_lookat_rh(eye, center, up, dest);
+}
+
+CGLM_EXPORT
+void
+glmc_look_rh(const vec3 eye, const vec3 dir, const vec3 up, mat4 dest) {
+  glm_look_rh(eye, dir, up, dest);
+}
+
+CGLM_EXPORT
+void
+glmc_look_anyup_rh(const vec3 eye, const vec3 dir, mat4 dest) {
+  glm_look_anyup_rh(eye, dir, dest);
+}
+
+CGLM_EXPORT
+void
+glmc_lookat_lh(const vec3 eye, const vec3 center, const vec3 up, mat4 dest) {
+  glm_lookat_lh(eye, center, up, dest);
+}
+
+CGLM_EXPORT
+void
+glmc_look_lh(const vec3 eye, const vec3 dir, const vec3 up, mat4 dest) {
+  glm_look_lh(eye, dir, up, dest);
+}
+
+CGLM_EXPORT
+void
+glmc_look_anyup_lh(const vec3 eye, const vec3 dir, mat4 dest) {
+  glm_look_anyup_lh(eye, dir, dest);
 }
 
 CGLM_EXPORT

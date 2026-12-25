@@ -300,3 +300,35 @@ TEST_IMPL(mat4s_spin) {
 
   TEST_SUCCESS
 }
+
+TEST_IMPL(views_handed) {
+  mat4s view;
+  mat4  m, expected;
+  vec3s eye = {{3.0f, -4.0f, 7.0f}}, dir = {{2.0f, 1.0f, 3.0f}};
+  vec3s up = GLMS_YUP, target;
+
+  glm_vec3_add(eye.raw, dir.raw, target.raw);
+
+#define CHECK_VIEW(tag)                                                       \
+  glmc_lookat_ ## tag(eye.raw, target.raw, up.raw, expected);                \
+  view = glms_lookat_ ## tag(eye, target, up);                               \
+  ASSERTIFY(test_assert_mat4_eq(view.raw, expected))                         \
+  glmc_look_ ## tag(eye.raw, dir.raw, up.raw, m);                            \
+  ASSERTIFY(test_assert_mat4_eq(m, expected))                                \
+  view = glms_look_ ## tag(eye, dir, up);                                    \
+  ASSERTIFY(test_assert_mat4_eq(view.raw, expected))                         \
+  glmc_look_anyup_ ## tag(eye.raw, dir.raw, m);                              \
+  view = glms_look_anyup_ ## tag(eye, dir);                                  \
+  ASSERTIFY(test_assert_mat4_eq(view.raw, m))
+
+  CHECK_VIEW(rh)
+  CHECK_VIEW(lh)
+  CHECK_VIEW(rh_no)
+  CHECK_VIEW(rh_zo)
+  CHECK_VIEW(lh_no)
+  CHECK_VIEW(lh_zo)
+
+#undef CHECK_VIEW
+
+  TEST_SUCCESS
+}
