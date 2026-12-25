@@ -363,8 +363,12 @@ TEST_DECLARE(glmc_camera_lookat)
 TEST_DECLARE(glmc_camera_decomp)
 
 TEST_DECLARE(glm_frustum)
+TEST_DECLARE(glm_frustum_lh)
+TEST_DECLARE(glm_ortho_aabb_lh)
 
 TEST_DECLARE(glmc_frustum)
+TEST_DECLARE(glmc_frustum_lh)
+TEST_DECLARE(glmc_ortho_aabb_lh)
 
 /* project */
 TEST_DECLARE(glm_unprojecti)
@@ -1596,8 +1600,12 @@ TEST_LIST {
   TEST_ENTRY(glmc_camera_decomp)
   
   TEST_ENTRY(glm_frustum)
+  TEST_ENTRY(glm_frustum_lh)
+  TEST_ENTRY(glm_ortho_aabb_lh)
   
   TEST_ENTRY(glmc_frustum)
+  TEST_ENTRY(glmc_frustum_lh)
+  TEST_ENTRY(glmc_ortho_aabb_lh)
   
   /* project */
   TEST_ENTRY(glm_unprojecti)
