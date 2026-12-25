@@ -191,7 +191,13 @@ CGLM_INLINE
 bool
 glm_vec4_isnan(const vec4 v) {
 #ifndef CGLM_FAST_MATH
+#  if defined(CGLM_NEON_FP) && CGLM_ARM64
+  float32x4_t x0 = vld1q_f32(v);
+  uint16x4_t  eq = vmovn_u32(vceqq_f32(x0, x0));
+  return vget_lane_u64(vreinterpret_u64_u16(eq), 0) != ~0ULL;
+#  else
   return isnan(v[0]) || isnan(v[1]) || isnan(v[2]) || isnan(v[3]);
+#  endif
 #else
   (void)v;
   return false;
@@ -208,7 +214,14 @@ CGLM_INLINE
 bool
 glm_vec4_isinf(const vec4 v) {
 #ifndef CGLM_FAST_MATH
+#  if defined(CGLM_NEON_FP) && CGLM_ARM64
+  uint32x4_t abs_bits = vbicq_u32(vreinterpretq_u32_f32(vld1q_f32(v)),
+                                  vdupq_n_u32(0x80000000u));
+  uint16x4_t is_inf   = vmovn_u32(vceqq_u32(abs_bits, vdupq_n_u32(0x7F800000u)));
+  return vget_lane_u64(vreinterpret_u64_u16(is_inf), 0) != 0ULL;
+#  else
   return isinf(v[0]) || isinf(v[1]) || isinf(v[2]) || isinf(v[3]);
+#  endif
 #else
   (void)v;
   return false;
@@ -248,6 +261,21 @@ glm_vec4_sign(const vec4 v, vec4 dest) {
   x4 = _mm_and_ps(_mm_cmplt_ps(x0, x2), glmm_splat(x1, 0));
 
   glmm_store(dest, _mm_or_ps(x3, x4));
+#elif defined(CGLM_NEON_FP)
+  float32x4_t x0;
+  uint32x4_t  gt, lt;
+
+  x0 = vld1q_f32(v);
+#  if CGLM_ARM64
+  gt = vcgtzq_f32(x0);
+  lt = vcltzq_f32(x0);
+#  else
+  float32x4_t z = vdupq_n_f32(0.0f);
+  gt = vcgtq_f32(x0, z);
+  lt = vcltq_f32(x0, z);
+#  endif
+  vst1q_f32(dest, vcvtq_f32_s32(vsubq_s32(vreinterpretq_s32_u32(lt),
+                                          vreinterpretq_s32_u32(gt))));
 #else
   dest[0] = glm_signf(v[0]);
   dest[1] = glm_signf(v[1]);
@@ -391,6 +419,8 @@ glm_vec4_sqrt(const vec4 v, vec4 dest) {
   glmm_store(dest, wasm_f32x4_sqrt(glmm_load(v)));
 #elif defined( __SSE__ ) || defined( __SSE2__ )
   glmm_store(dest, _mm_sqrt_ps(glmm_load(v)));
+#elif defined(CGLM_NEON_FP) && CGLM_ARM64
+  vst1q_f32(dest, vsqrtq_f32(vld1q_f32(v)));
 #else
   dest[0] = sqrtf(v[0]);
   dest[1] = sqrtf(v[1]);

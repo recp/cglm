@@ -40,5 +40,19 @@ glm_mat2_mul_neon(CGLM_CONST mat2 m1, CGLM_CONST mat2 m2, mat2 dest) {
   glmm_store(dest[0], x0);
 }
 
+CGLM_INLINE
+void
+glm_mat2_transp_neon(CGLM_CONST mat2 m, mat2 dest) {
+  float32x4_t v0, v1;
+
+  v0 = glmm_load(m[0]);        /* [m00, m01, m10, m11] */
+  v1 = vextq_f32(v0, v0, 2);   /* [m10, m11, m00, m01] */
+#if CGLM_ARM64
+  glmm_store(dest[0], vzip1q_f32(v0, v1)); /* [m00, m10, m01, m11] */
+#else
+  glmm_store(dest[0], vzipq_f32(v0, v1).val[0]);
+#endif
+}
+
 #endif
 #endif /* cglm_mat2_neon_h */

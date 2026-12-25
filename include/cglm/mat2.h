@@ -198,6 +198,8 @@ glm_mat2_transpose_to(CGLM_CONST mat2 mat, mat2 dest) {
   glm_mat2_transp_wasm(mat, dest);
 #elif defined( __SSE__ ) || defined( __SSE2__ )
   glm_mat2_transp_sse2(mat, dest);
+#elif defined(CGLM_NEON_FP)
+  glm_mat2_transp_neon(mat, dest);
 #else
   dest[0][0] = mat[0][0];
   dest[0][1] = mat[1][0];
