@@ -22,7 +22,11 @@
                                       float aspect,
                                       float nearZ,
                                       float farZ)
-   CGLM_INLINE void  glms_persp_move_far(mat4s proj, float deltaFar)
+   CGLM_INLINE mat4s glms_perspective_infinite(float fovy,
+                                                float aspect,
+                                                float nearZ)
+   CGLM_INLINE mat4s glms_perspective_default_infinite(float aspect)
+   CGLM_INLINE mat4s glms_persp_move_far(mat4s proj, float deltaFar)
    CGLM_INLINE mat4s glms_perspective_default(float aspect)
    CGLM_INLINE void  glms_perspective_resize(mat4s proj, float aspect)
    CGLM_INLINE mat4s glms_lookat(vec3s eye, vec3s center, vec3s up)
@@ -268,6 +272,22 @@ glms_perspective(float fovy, float aspect, float nearZ, float farZ) {
 #elif CGLM_CONFIG_CLIP_CONTROL == CGLM_CLIP_CONTROL_RH_NO
   return glms_perspective_rh_no(fovy, aspect, nearZ, farZ);
 #endif
+}
+
+CGLM_INLINE
+mat4s
+glms_perspective_infinite(float fovy, float aspect, float nearZ) {
+  mat4s dest;
+  glm_perspective_infinite(fovy, aspect, nearZ, dest.raw);
+  return dest;
+}
+
+CGLM_INLINE
+mat4s
+glms_perspective_default_infinite(float aspect) {
+  mat4s dest;
+  glm_perspective_default_infinite(aspect, dest.raw);
+  return dest;
 }
 
 /*!

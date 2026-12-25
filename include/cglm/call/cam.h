@@ -13,6 +13,21 @@ extern "C" {
 
 #include "../common.h"
 
+#ifdef CGLM_CLIPSPACE_INCLUDE_ALL
+#  include "clipspace/ortho_lh_no.h"
+#  include "clipspace/ortho_lh_zo.h"
+#  include "clipspace/ortho_rh_no.h"
+#  include "clipspace/ortho_rh_zo.h"
+#  include "clipspace/persp_lh_no.h"
+#  include "clipspace/persp_lh_zo.h"
+#  include "clipspace/persp_rh_no.h"
+#  include "clipspace/persp_rh_zo.h"
+#  include "clipspace/view_lh_no.h"
+#  include "clipspace/view_lh_zo.h"
+#  include "clipspace/view_rh_no.h"
+#  include "clipspace/view_rh_zo.h"
+#endif
+
 CGLM_EXPORT
 void
 glmc_frustum(float left,   float right,

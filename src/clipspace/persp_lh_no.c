@@ -36,6 +36,27 @@ glmc_perspective_lh_no(float fovy,
 
 CGLM_EXPORT
 void
+glmc_perspective_infinite_lh_no(float fovy,
+                                float aspect,
+                                float nearZ,
+                                mat4 dest) {
+  glm_perspective_infinite_lh_no(fovy, aspect, nearZ, dest);
+}
+
+CGLM_EXPORT
+void
+glmc_perspective_default_lh_no(float aspect, mat4 dest) {
+  glm_perspective_default_lh_no(aspect, dest);
+}
+
+CGLM_EXPORT
+void
+glmc_perspective_default_infinite_lh_no(float aspect, mat4 dest) {
+  glm_perspective_default_infinite_lh_no(aspect, dest);
+}
+
+CGLM_EXPORT
+void
 glmc_perspective_resize_lh_no(float aspect, mat4 proj) {
   glm_perspective_resize_lh_no(aspect, proj);
 }

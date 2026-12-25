@@ -13,6 +13,11 @@ extern "C" {
 
 #include "../common.h"
 
+#ifdef CGLM_CLIPSPACE_INCLUDE_ALL
+#  include "clipspace/project_no.h"
+#  include "clipspace/project_zo.h"
+#endif
+
 CGLM_EXPORT
 void
 glmc_unprojecti(const vec3 pos, CGLM_CONST mat4 invMat, const vec4 vp, vec3 dest);

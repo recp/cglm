@@ -54,6 +54,45 @@ TEST_IMPL(eulers_handed) {
   TEST_SUCCESS
 }
 
+TEST_IMPL(perspectives_infinite) {
+  mat4s m;
+  mat4  expected;
+  float f;
+
+  m = glms_perspective_infinite(GLM_PI_2f, 2.0f, 0.5f);
+  glm_perspective_infinite(GLM_PI_2f, 2.0f, 0.5f, expected);
+  ASSERTIFY(test_assert_mat4_eq(m.raw, expected))
+  m = glms_perspective_default_infinite(2.0f);
+  glm_perspective_default_infinite(2.0f, expected);
+  ASSERTIFY(test_assert_mat4_eq(m.raw, expected))
+
+#define CHECK_PROJECTION(tag, sign, offset)                                   \
+  m = glms_perspective_infinite_ ## tag(GLM_PI_2f, 2.0f, 0.5f);              \
+  ASSERT(test_eq(m.raw[2][2], sign) && test_eq(m.raw[2][3], sign))          \
+  ASSERT(test_eq(m.raw[3][2], offset))                                       \
+  glmc_perspective_infinite_ ## tag(GLM_PI_2f, 2.0f, 0.5f, expected);        \
+  ASSERTIFY(test_assert_mat4_eq(m.raw, expected))                            \
+  glmc_persp_decomp_far_ ## tag(expected, &f);                               \
+  ASSERT(f == INFINITY)                                                      \
+  m = glms_persp_move_far_ ## tag(m, 12.0f);                                \
+  ASSERT(memcmp(m.raw, expected, sizeof(expected)) == 0)                     \
+  m = glms_perspective_default_infinite_ ## tag(2.0f);                       \
+  glmc_perspective_default_infinite_ ## tag(2.0f, expected);                 \
+  ASSERTIFY(test_assert_mat4_eq(m.raw, expected))                            \
+  m = glms_perspective_default_ ## tag(2.0f);                                \
+  glmc_perspective_default_ ## tag(2.0f, expected);                          \
+  ASSERTIFY(test_assert_mat4_eq(m.raw, expected))
+
+  CHECK_PROJECTION(rh_no, -1.0f, -1.0f)
+  CHECK_PROJECTION(rh_zo, -1.0f, -0.5f)
+  CHECK_PROJECTION(lh_no,  1.0f, -1.0f)
+  CHECK_PROJECTION(lh_zo,  1.0f, -0.5f)
+
+#undef CHECK_PROJECTION
+
+  TEST_SUCCESS
+}
+
 TEST_IMPL(frustums_clipspace) {
   mat4s m = GLMS_MAT4_IDENTITY_INIT;
   vec4s planes[6], corners[8], split[4];

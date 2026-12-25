@@ -27,7 +27,22 @@ glmc_perspective_rh_zo(float fovy,
                        float nearVal,
                        float farVal,
                        mat4 dest);
-                       
+
+CGLM_EXPORT
+void
+glmc_perspective_infinite_rh_zo(float fovy,
+                                float aspect,
+                                float nearZ,
+                                mat4 dest);
+
+CGLM_EXPORT
+void
+glmc_perspective_default_rh_zo(float aspect, mat4 dest);
+
+CGLM_EXPORT
+void
+glmc_perspective_default_infinite_rh_zo(float aspect, mat4 dest);
+
 CGLM_EXPORT
 void
 glmc_perspective_resize_rh_zo(float aspect, mat4 proj);

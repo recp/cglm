@@ -14,7 +14,11 @@
                                             float aspect,
                                             float nearZ,
                                             float farZ)
-   CGLM_INLINE void  glms_persp_move_far_lh_zo(mat4s proj, float deltaFar)
+   CGLM_INLINE mat4s glms_perspective_infinite_lh_zo(float fovy,
+                                                      float aspect,
+                                                      float nearZ)
+   CGLM_INLINE mat4s glms_perspective_default_infinite_lh_zo(float aspect)
+   CGLM_INLINE mat4s glms_persp_move_far_lh_zo(mat4s proj, float deltaFar)
    CGLM_INLINE mat4s glms_perspective_default_lh_zo(float aspect)
    CGLM_INLINE void  glms_perspective_resize_lh_zo(mat4s proj, float aspect)
    CGLM_INLINE void  glms_persp_decomp_lh_zo(mat4s  proj,
@@ -80,6 +84,22 @@ mat4s
 glms_perspective_lh_zo(float fovy, float aspect, float nearZ, float farZ) {
   mat4s dest;
   glm_perspective_lh_zo(fovy, aspect, nearZ, farZ, dest.raw);
+  return dest;
+}
+
+CGLM_INLINE
+mat4s
+glms_perspective_infinite_lh_zo(float fovy, float aspect, float nearZ) {
+  mat4s dest;
+  glm_perspective_infinite_lh_zo(fovy, aspect, nearZ, dest.raw);
+  return dest;
+}
+
+CGLM_INLINE
+mat4s
+glms_perspective_default_infinite_lh_zo(float aspect) {
+  mat4s dest;
+  glm_perspective_default_infinite_lh_zo(aspect, dest.raw);
   return dest;
 }
 
