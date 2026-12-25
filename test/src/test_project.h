@@ -126,3 +126,23 @@ TEST_IMPL(GLM_PREFIX, project_z) {
 
   TEST_SUCCESS
 }
+
+TEST_IMPL(GLM_PREFIX, pickmatrix) {
+  mat4  m, expected = GLM_MAT4_IDENTITY_INIT;
+  vec4  vp = {12.0f, 24.0f, 800.0f, 600.0f};
+  vec2  center = {212.0f, 474.0f}, size = {100.0f, 150.0f};
+
+  expected[0][0] = 8.0f;
+  expected[1][1] = 4.0f;
+  expected[3][0] = 4.0f;
+  expected[3][1] = -2.0f;
+
+  GLM(pickmatrix)(center, size, vp, m);
+  ASSERTIFY(test_assert_mat4_eq(m, expected))
+
+  size[1] = 0.0f;
+  GLM(pickmatrix)(center, size, vp, m);
+  ASSERTIFY(test_assert_mat4_eq(m, expected))
+
+  TEST_SUCCESS
+}

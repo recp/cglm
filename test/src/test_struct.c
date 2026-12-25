@@ -7,6 +7,17 @@
 
 #include "test_common.h"
 
+TEST_IMPL(pickmatrixs) {
+  mat4s m;
+  vec4s vp = {{12.0f, 24.0f, 800.0f, 600.0f}};
+  vec2s center = {{212.0f, 474.0f}}, size = {{-1.0f, 150.0f}};
+
+  m = glms_pickmatrix(center, size, vp);
+  ASSERTIFY(test_assert_mat4_eq_identity(m.raw))
+
+  TEST_SUCCESS
+}
+
 TEST_IMPL(frustums_clipspace) {
   mat4s m = GLMS_MAT4_IDENTITY_INIT;
   vec4s planes[6], corners[8], split[4];

@@ -379,11 +379,13 @@ TEST_DECLARE(glm_unprojecti)
 TEST_DECLARE(glm_unproject)
 TEST_DECLARE(glm_project)
 TEST_DECLARE(glm_project_z)
+TEST_DECLARE(glm_pickmatrix)
 
 TEST_DECLARE(glmc_unprojecti)
 TEST_DECLARE(glmc_unproject)
 TEST_DECLARE(glmc_project)
 TEST_DECLARE(glmc_project_z)
+TEST_DECLARE(glmc_pickmatrix)
 
 /* plane */
 TEST_DECLARE(glm_plane_normalize)
@@ -1231,6 +1233,7 @@ TEST_DECLARE(glmc_ivec4_clamp)
 TEST_DECLARE(glmc_ivec4_abs)
 
 /* structs */
+TEST_DECLARE(pickmatrixs)
 TEST_DECLARE(frustums_clipspace)
 TEST_DECLARE(mat2x3s_zero_init)
 TEST_DECLARE(mat2x3s_zero)
@@ -1623,11 +1626,13 @@ TEST_LIST {
   TEST_ENTRY(glm_unproject)
   TEST_ENTRY(glm_project)
   TEST_ENTRY(glm_project_z)
+  TEST_ENTRY(glm_pickmatrix)
   
   TEST_ENTRY(glmc_unprojecti)
   TEST_ENTRY(glmc_unproject)
   TEST_ENTRY(glmc_project)
   TEST_ENTRY(glmc_project_z)
+  TEST_ENTRY(glmc_pickmatrix)
   
   /* plane */
   TEST_ENTRY(glm_plane_normalize)
@@ -2473,6 +2478,7 @@ TEST_LIST {
   TEST_ENTRY(glmc_ivec4_abs)
 
   /* structs */
+  TEST_ENTRY(pickmatrixs)
   TEST_ENTRY(frustums_clipspace)
   TEST_ENTRY(mat2x3s_zero_init)
   TEST_ENTRY(mat2x3s_zero)

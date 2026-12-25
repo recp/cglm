@@ -149,12 +149,12 @@ glms_project_z(vec3s v, mat4s m) {
  * @param[in]  center   center [x, y] of a picking region in window coordinates
  * @param[in]  size     size [width, height] of the picking region in window coordinates
  * @param[in]  vp       viewport as [x, y, width, height]
- * @returns projected coordinates
+ * @returns picking matrix, or identity for a nonpositive size
  */
 CGLM_INLINE
 mat4s
 glms_pickmatrix(vec2s center, vec2s size, vec4s vp) {
-  mat4s res;
+  mat4s res = GLMS_MAT4_IDENTITY_INIT;
   glm_pickmatrix(center.raw, size.raw, vp.raw, res.raw);
   return res;
 }
