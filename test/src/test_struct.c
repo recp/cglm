@@ -332,3 +332,22 @@ TEST_IMPL(views_handed) {
 
   TEST_SUCCESS
 }
+
+TEST_IMPL(quats_camera) {
+  vec3s   eye = GLMS_VEC3_ZERO_INIT;
+  vec3s   dir = GLMS_FORWARD, up = GLMS_YUP;
+  versors q, qp;
+
+  q = glms_quat_(for)(dir, up);
+  ASSERTIFY(test_assert_quat_eq(q.raw, GLM_QUAT_IDENTITY))
+  q  = glms_quat_(for_lh)(GLMS_FORWARD_LH, up);
+  qp = glms_quat_(forp_lh)(eye, GLMS_FORWARD_LH, up);
+  ASSERTIFY(test_assert_quat_eq(q.raw, GLM_QUAT_IDENTITY))
+  ASSERTIFY(test_assert_quat_eq(q.raw, qp.raw))
+  q  = glms_quat_(for_rh)(GLMS_FORWARD_RH, up);
+  qp = glms_quat_(forp_rh)(eye, GLMS_FORWARD_RH, up);
+  ASSERTIFY(test_assert_quat_eq(q.raw, GLM_QUAT_IDENTITY))
+  ASSERTIFY(test_assert_quat_eq(q.raw, qp.raw))
+
+  TEST_SUCCESS
+}

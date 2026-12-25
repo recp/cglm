@@ -39,8 +39,8 @@
    CGLM_INLINE versors glms_quat_slerp(versors from, versors to, float t)
    CGLM_INLINE versors glms_quat_slerp_longest(versors from, versors to, float t)
    CGLM_INLINE mat4s.  glms_quat_look(vec3s eye, versors ori)
-   CGLM_INLINE versors glms_quat_for(vec3s dir, vec3s fwd, vec3s up)
-   CGLM_INLINE versors glms_quat_forp(vec3s from, vec3s to, vec3s fwd, vec3s up)
+   CGLM_INLINE versors glms_quat_for(vec3s dir, vec3s up)
+   CGLM_INLINE versors glms_quat_forp(vec3s from, vec3s to, vec3s up)
    CGLM_INLINE vec3s   glms_quat_rotatev(versors q, vec3s v)
    CGLM_INLINE mat4s   glms_quat_rotate(mat4s m, versors q)
    CGLM_INLINE mat4s   glms_quat_rotate_at(mat4s m, versors q, vec3s pivot)
@@ -487,6 +487,38 @@ mat4s
 glms_quat_(look)(vec3s eye, versors ori) {
   mat4s dest;
   glm_quat_look(eye.raw, ori.raw, dest.raw);
+  return dest;
+}
+
+CGLM_INLINE
+versors
+glms_quat_(for_lh)(vec3s dir, vec3s up) {
+  versors dest;
+  glm_quat_for_lh(dir.raw, up.raw, dest.raw);
+  return dest;
+}
+
+CGLM_INLINE
+versors
+glms_quat_(for_rh)(vec3s dir, vec3s up) {
+  versors dest;
+  glm_quat_for_rh(dir.raw, up.raw, dest.raw);
+  return dest;
+}
+
+CGLM_INLINE
+versors
+glms_quat_(forp_lh)(vec3s from, vec3s to, vec3s up) {
+  versors dest;
+  glm_quat_forp_lh(from.raw, to.raw, up.raw, dest.raw);
+  return dest;
+}
+
+CGLM_INLINE
+versors
+glms_quat_(forp_rh)(vec3s from, vec3s to, vec3s up) {
+  versors dest;
+  glm_quat_forp_rh(from.raw, to.raw, up.raw, dest.raw);
   return dest;
 }
 

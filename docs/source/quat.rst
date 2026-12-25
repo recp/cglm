@@ -376,6 +376,12 @@ Functions documentation
 
     | creates look rotation quaternion
 
+    The rotation maps ``GLM_FORWARD`` to the normalized direction.
+    The default forward axis is -Z. With ``CGLM_FORCE_LEFT_HANDED`` it is +Z.
+    Use ``glm_quat_for_rh`` or ``glm_quat_for_lh`` to select the convention
+    explicitly. The position variants are ``glm_quat_forp_rh`` and
+    ``glm_quat_forp_lh``.
+
     Parameters:
       | *[in]*  **dir**   direction to look
       | *[in]*  **up**    up vector

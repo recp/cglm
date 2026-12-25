@@ -143,6 +143,22 @@ glmc_quat_look(const vec3 eye, const versor ori, mat4 dest);
 
 CGLM_EXPORT
 void
+glmc_quat_for_lh(const vec3 dir, const vec3 up, versor dest);
+
+CGLM_EXPORT
+void
+glmc_quat_for_rh(const vec3 dir, const vec3 up, versor dest);
+
+CGLM_EXPORT
+void
+glmc_quat_forp_lh(const vec3 from, const vec3 to, const vec3 up, versor dest);
+
+CGLM_EXPORT
+void
+glmc_quat_forp_rh(const vec3 from, const vec3 to, const vec3 up, versor dest);
+
+CGLM_EXPORT
+void
 glmc_quat_for(const vec3 dir, const vec3 up, versor dest);
 
 CGLM_EXPORT

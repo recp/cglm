@@ -1036,15 +1036,15 @@ TEST_IMPL(GLM_PREFIX, quat_for) {
   versor q1, q2;
 
   glm_quat(q1, glm_rad(90.0f), 0.0f, 1.0f, 0.0f);
-  GLM(quat_for)((vec3){-1.0f, 0.0f, 0.0f}, (vec3){0.0f, 1.0f, 0.0f}, q2);
+  GLM(quat_for_rh)((vec3){-1.0f, 0.0f, 0.0f}, (vec3){0.0f, 1.0f, 0.0f}, q2);
   ASSERTIFY(test_assert_quat_eq(q1, q2));
 
   glm_quat(q2, glm_rad(90.0f), 1.0f, 0.0f, 0.0f);
-  GLM(quat_for)((vec3){0.0f, 1.0f, 0.0f}, (vec3){0.0f, 0.0f, 1.0f}, q1);
+  GLM(quat_for_rh)((vec3){0.0f, 1.0f, 0.0f}, (vec3){0.0f, 0.0f, 1.0f}, q1);
   ASSERTIFY(test_assert_quat_eq(q1, q2));
 
   glm_quat(q2, glm_rad(180.0f), 1.0f, 0.0f, 0.0f);
-  GLM(quat_for)((vec3){0.0f, 0.0f, 1.0f}, (vec3){0.0f, -1.0f, 0.0f}, q1);
+  GLM(quat_for_rh)((vec3){0.0f, 0.0f, 1.0f}, (vec3){0.0f, -1.0f, 0.0f}, q1);
   ASSERTIFY(test_assert_quat_eq(q1, q2));
 
   TEST_SUCCESS
@@ -1054,25 +1054,59 @@ TEST_IMPL(GLM_PREFIX, quat_forp) {
   versor q1, q2;
 
   glm_quat(q1, glm_rad(90.0f), 0.0f, 1.0f, 0.0f);
-  GLM(quat_forp)((vec3){2.0f, 0.0f, 0.0f},
-                 (vec3){1.0f, 0.0f, 0.0f}, 
-                 (vec3){0.0f, 1.0f, 0.0f}, 
-                 q2);
+  GLM(quat_forp_rh)((vec3){2.0f, 0.0f, 0.0f},
+                    (vec3){1.0f, 0.0f, 0.0f},
+                    (vec3){0.0f, 1.0f, 0.0f},
+                    q2);
   ASSERTIFY(test_assert_quat_eq(q1, q2));
 
   glm_quat(q2, glm_rad(90.0f), 1.0f, 0.0f, 0.0f);
-  GLM(quat_forp)((vec3){0.0f, 1.0f, 0.0f}, 
-                 (vec3){0.0f, 2.0f, 0.0f},
-                 (vec3){0.0f, 0.0f, 1.0f},
-                 q1);
+  GLM(quat_forp_rh)((vec3){0.0f, 1.0f, 0.0f},
+                    (vec3){0.0f, 2.0f, 0.0f},
+                    (vec3){0.0f, 0.0f, 1.0f},
+                    q1);
   ASSERTIFY(test_assert_quat_eq(q1, q2));
 
   glm_quat(q2, glm_rad(180.0f), 1.0f, 0.0f, 0.0f);
-  GLM(quat_forp)((vec3){0.0f, 1.0f, 1.0f}, 
-                 (vec3){0.0f, 1.0f, 2.0f},
-                 (vec3){0.0f, -1.0f, 0.0f},
-                 q1);
+  GLM(quat_forp_rh)((vec3){0.0f, 1.0f, 1.0f},
+                    (vec3){0.0f, 1.0f, 2.0f},
+                    (vec3){0.0f, -1.0f, 0.0f},
+                    q1);
   ASSERTIFY(test_assert_quat_eq(q1, q2));
+
+  TEST_SUCCESS
+}
+
+TEST_IMPL(GLM_PREFIX, quat_camera) {
+  mat4   m, view;
+  versor q, qp;
+  vec3   eye = {3.0f, -4.0f, 7.0f};
+  vec3   dir = {2.0f, 1.0f, 3.0f}, target, v, unit;
+
+  glm_vec3_add(eye, dir, target);
+  GLM(quat_for)(dir, GLM_YUP, q);
+  GLM(quat_forp)(eye, target, GLM_YUP, qp);
+  ASSERTIFY(test_assert_quat_eq(q, qp))
+  glm_quat_rotatev(q, GLM_FORWARD, v);
+  glm_vec3_normalize_to(dir, unit);
+  ASSERTIFY(test_assert_vec3_eq(v, unit))
+  glm_quat_look(eye, q, view);
+  glm_lookat(eye, target, GLM_YUP, m);
+  ASSERTIFY(test_assert_mat4_eq2(m, view, 1e-5f))
+
+  GLM(quat_for_lh)(dir, GLM_YUP, q);
+  GLM(quat_forp_lh)(eye, target, GLM_YUP, qp);
+  ASSERTIFY(test_assert_quat_eq(q, qp))
+  glm_quat_look(eye, q, view);
+  glm_lookat_lh(eye, target, GLM_YUP, m);
+  ASSERTIFY(test_assert_mat4_eq2(m, view, 1e-5f))
+
+  GLM(quat_for_rh)(dir, GLM_YUP, q);
+  GLM(quat_forp_rh)(eye, target, GLM_YUP, qp);
+  ASSERTIFY(test_assert_quat_eq(q, qp))
+  glm_quat_look(eye, q, view);
+  glm_lookat_rh(eye, target, GLM_YUP, m);
+  ASSERTIFY(test_assert_mat4_eq2(m, view, 1e-5f))
 
   TEST_SUCCESS
 }

@@ -817,6 +817,27 @@ glm_quat_look(const vec3 eye, const versor ori, mat4 dest) {
   glm_vec3_negate(dest[3]);
 }
 
+CGLM_INLINE
+void
+glm_quat_for_lh(const vec3 dir, const vec3 up, versor dest) {
+  CGLM_ALIGN_MAT mat3 m;
+
+  glm_vec3_normalize_to(dir, m[2]);
+  glm_vec3_crossn(up, m[2], m[0]);
+  glm_vec3_cross(m[2], m[0], m[1]);
+
+  glm_mat3_quat(m, dest);
+}
+
+CGLM_INLINE
+void
+glm_quat_for_rh(const vec3 dir, const vec3 up, versor dest) {
+  vec3 back;
+
+  glm_vec3_negate_to(dir, back);
+  glm_quat_for_lh(back, up, dest);
+}
+
 /*!
  * @brief creates look rotation quaternion
  *
@@ -827,17 +848,35 @@ glm_quat_look(const vec3 eye, const versor ori, mat4 dest) {
 CGLM_INLINE
 void
 glm_quat_for(const vec3 dir, const vec3 up, versor dest) {
-  CGLM_ALIGN_MAT mat3 m;
+#if CGLM_CONFIG_CLIP_CONTROL & CGLM_CLIP_CONTROL_LH_BIT
+  glm_quat_for_lh(dir, up, dest);
+#else
+  glm_quat_for_rh(dir, up, dest);
+#endif
+}
 
-  glm_vec3_normalize_to(dir, m[2]); 
+CGLM_INLINE
+void
+glm_quat_forp_lh(const vec3 from,
+                 const vec3 to,
+                 const vec3 up,
+                 versor dest) {
+  vec3 dir;
 
-  /* No need to negate in LH, but we use RH here */
-  glm_vec3_negate(m[2]);
-  
-  glm_vec3_crossn(up, m[2], m[0]);
-  glm_vec3_cross(m[2], m[0], m[1]);
+  glm_vec3_sub(to, from, dir);
+  glm_quat_for_lh(dir, up, dest);
+}
 
-  glm_mat3_quat(m, dest);
+CGLM_INLINE
+void
+glm_quat_forp_rh(const vec3 from,
+                 const vec3 to,
+                 const vec3 up,
+                 versor dest) {
+  vec3 dir;
+
+  glm_vec3_sub(to, from, dir);
+  glm_quat_for_rh(dir, up, dest);
 }
 
 /*!
@@ -852,9 +891,11 @@ glm_quat_for(const vec3 dir, const vec3 up, versor dest) {
 CGLM_INLINE
 void
 glm_quat_forp(const vec3 from, const vec3 to, const vec3 up, versor dest) {
-  CGLM_ALIGN(8) vec3 dir;
-  glm_vec3_sub(to, from, dir);
-  glm_quat_for(dir, up, dest);
+#if CGLM_CONFIG_CLIP_CONTROL & CGLM_CLIP_CONTROL_LH_BIT
+  glm_quat_forp_lh(from, to, up, dest);
+#else
+  glm_quat_forp_rh(from, to, up, dest);
+#endif
 }
 
 /*!

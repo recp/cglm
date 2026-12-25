@@ -110,6 +110,15 @@
 #define GLMS_ZUP  ((vec3s){{0.0f, 0.0f, 1.0f}})
 #define GLMS_XUP  ((vec3s){{1.0f, 0.0f, 0.0f}})
 
+#define GLMS_FORWARD_RH ((vec3s){{0.0f, 0.0f, -1.0f}})
+#define GLMS_FORWARD_LH GLMS_ZUP
+
+#if CGLM_CONFIG_CLIP_CONTROL & CGLM_CLIP_CONTROL_LH_BIT
+#  define GLMS_FORWARD GLMS_FORWARD_LH
+#else
+#  define GLMS_FORWARD GLMS_FORWARD_RH
+#endif
+
 /*!
  * @brief init vec3 using vec4
  *

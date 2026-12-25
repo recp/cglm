@@ -126,7 +126,15 @@
 #define GLM_YUP       ((vec3){0.0f,  1.0f,  0.0f})
 #define GLM_ZUP       ((vec3){0.0f,  0.0f,  1.0f})
 #define GLM_XUP       ((vec3){1.0f,  0.0f,  0.0f})
-#define GLM_FORWARD   ((vec3){0.0f,  0.0f, -1.0f})
+
+#define GLM_FORWARD_RH  ((vec3){0.0f, 0.0f, -1.0f})
+#define GLM_FORWARD_LH  GLM_ZUP
+
+#if CGLM_CONFIG_CLIP_CONTROL & CGLM_CLIP_CONTROL_LH_BIT
+#  define GLM_FORWARD GLM_FORWARD_LH
+#else
+#  define GLM_FORWARD GLM_FORWARD_RH
+#endif
 
 #define GLM_XXX GLM_SHUFFLE3(0, 0, 0)
 #define GLM_YYY GLM_SHUFFLE3(1, 1, 1)
