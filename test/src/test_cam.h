@@ -116,3 +116,41 @@ TEST_IMPL(GLM_PREFIX, camera_decomp) {
 
   TEST_SUCCESS
 }
+
+TEST_IMPL(GLM_PREFIX, perspective_infinite) {
+  mat4  m, expected;
+  vec4  sizes;
+  float bounds[6], n, f;
+  float fovy = GLM_PI_2f;
+
+  GLM(perspective_infinite)(fovy, 2.0f, 0.5f, m);
+  GLM(persp_decompv)(m, bounds);
+  ASSERT(test_eq(bounds[0], 0.5f))
+  ASSERT(bounds[1] == INFINITY)
+  ASSERT(test_eq(bounds[2], 0.5f) && test_eq(bounds[3], -0.5f))
+  ASSERT(test_eq(bounds[4], -1.0f) && test_eq(bounds[5], 1.0f))
+
+  GLM(persp_decomp_z)(m, &n, &f);
+  ASSERT(test_eq(n, 0.5f) && f == INFINITY)
+  GLM(persp_decomp_far)(m, &f);
+  ASSERT(f == INFINITY)
+
+  GLM(persp_sizes)(m, fovy, sizes);
+  ASSERT(test_eq(sizes[0], 2.0f) && test_eq(sizes[1], 1.0f))
+  ASSERT(sizes[2] == INFINITY && sizes[3] == INFINITY)
+
+  glm_mat4_copy(m, expected);
+  GLM(persp_move_far)(m, -100.0f);
+  ASSERT(memcmp(m, expected, sizeof(m)) == 0)
+
+  GLM(perspective_default_infinite)(2.0f, m);
+  GLM(perspective_infinite)(GLM_PI_4f, 2.0f, 0.01f, expected);
+  ASSERTIFY(test_assert_mat4_eq(m, expected))
+
+  GLM(perspective)(fovy, 2.0f, 2.0f, 10.0f, m);
+  GLM(persp_move_far)(m, 8.0f);
+  GLM(persp_decomp_z)(m, &n, &f);
+  ASSERT(test_eq(n, 2.0f) && test_eq(f, 18.0f))
+
+  TEST_SUCCESS
+}

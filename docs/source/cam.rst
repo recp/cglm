@@ -152,10 +152,9 @@ Functions documentation
 
     | set up perspective projection matrix with infinite far plane
 
-    The far clipping plane is pushed to infinity. This can improve depth
-    precision for distant objects and is required by some rendering techniques
-    such as shadow volumes. Dispatches to the appropriate clipspace variant
-    based on compile-time configuration (LH/RH, NO/ZO).
+    The far plane is at infinity. The decomposition functions return
+    positive infinity for the far distance. A finite offset passed to
+    ``glm_persp_move_far`` leaves this matrix unchanged.
 
     Parameters:
       | *[in]*  **fovy**    field of view angle (in radians)

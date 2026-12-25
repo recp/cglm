@@ -20,6 +20,15 @@
 #include "../plane.h"
 #include "../mat4.h"
 
+CGLM_INLINE
+float
+glm_persp_decomp_far_impl(float m22, float m32) {
+  if (m22 == -1.0f)
+    return INFINITY;
+
+  return m32 / (m22 + 1.0f);
+}
+
 /*!
  * @brief returns field of view angle along the Y-axis (in radians)
  *

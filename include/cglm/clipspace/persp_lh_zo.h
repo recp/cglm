@@ -165,12 +165,15 @@ void
 glm_persp_move_far_lh_zo(mat4 proj, float deltaFar) {
   float fn, farZ, nearZ, p22, p32;
 
-  p22        = -proj[2][2];
-  p32        = proj[3][2];
+  p22 = -proj[2][2];
+  if (p22 == -1.0f)
+    return;
 
-  nearZ    = p32 / p22;
-  farZ     = p32 / (p22 + 1.0f) + deltaFar;
-  fn         = 1.0f / (nearZ - farZ);
+  p32 = proj[3][2];
+
+  nearZ = p32 / p22;
+  farZ  = p32 / (p22 + 1.0f) + deltaFar;
+  fn    = 1.0f / (nearZ - farZ);
 
   proj[2][2] = -farZ * fn;
   proj[3][2] = nearZ * farZ * fn;
@@ -251,7 +254,7 @@ glm_persp_decomp_lh_zo(CGLM_CONST mat4 proj,
   m32 = proj[3][2];
 
   n = m32 / m22;
-  f = m32 / (m22 + 1.0f);
+  f = glm_persp_decomp_far_impl(m22, m32);
 
   n_m11 = n / m11;
   n_m00 = n / m00;
@@ -349,7 +352,7 @@ glm_persp_decomp_z_lh_zo(CGLM_CONST mat4 proj,
   m22 = -proj[2][2];
 
   *nearZ = m32 / m22;
-  *farZ  = m32 / (m22 + 1.0f);
+  *farZ  = glm_persp_decomp_far_impl(m22, m32);
 }
 
 /*!
@@ -363,7 +366,7 @@ glm_persp_decomp_z_lh_zo(CGLM_CONST mat4 proj,
 CGLM_INLINE
 void
 glm_persp_decomp_far_lh_zo(CGLM_CONST mat4 proj, float * __restrict farZ) {
-  *farZ = proj[3][2] / (-proj[2][2] + 1.0f);
+  *farZ = glm_persp_decomp_far_impl(-proj[2][2], proj[3][2]);
 }
 
 /*!

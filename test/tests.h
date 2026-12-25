@@ -354,6 +354,7 @@ TEST_DECLARE(glm_perspective_lh_no)
 TEST_DECLARE(glm_perspective_rh_no)
 TEST_DECLARE(glm_camera_lookat)
 TEST_DECLARE(glm_camera_decomp)
+TEST_DECLARE(glm_perspective_infinite)
 
 TEST_DECLARE(glmc_perspective_lh_zo)
 TEST_DECLARE(glmc_perspective_rh_zo)
@@ -361,6 +362,7 @@ TEST_DECLARE(glmc_perspective_lh_no)
 TEST_DECLARE(glmc_perspective_rh_no)
 TEST_DECLARE(glmc_camera_lookat)
 TEST_DECLARE(glmc_camera_decomp)
+TEST_DECLARE(glmc_perspective_infinite)
 
 TEST_DECLARE(glm_frustum)
 TEST_DECLARE(glm_frustum_lh)
@@ -1602,6 +1604,7 @@ TEST_LIST {
   TEST_ENTRY(glm_perspective_rh_no)
   TEST_ENTRY(glm_camera_lookat)
   TEST_ENTRY(glm_camera_decomp)
+  TEST_ENTRY(glm_perspective_infinite)
 
   TEST_ENTRY(glmc_perspective_lh_zo)
   TEST_ENTRY(glmc_perspective_rh_zo)
@@ -1609,6 +1612,7 @@ TEST_LIST {
   TEST_ENTRY(glmc_perspective_rh_no)
   TEST_ENTRY(glmc_camera_lookat)
   TEST_ENTRY(glmc_camera_decomp)
+  TEST_ENTRY(glmc_perspective_infinite)
   
   TEST_ENTRY(glm_frustum)
   TEST_ENTRY(glm_frustum_lh)
