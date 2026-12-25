@@ -161,3 +161,36 @@ TEST_IMPL(GLM_PREFIX, frustum_defaults) {
 
   TEST_SUCCESS
 }
+
+TEST_IMPL(GLM_PREFIX, frustum_box) {
+  mat4 m = {
+    {-2.0f, 0.5f,  1.0f, 0.0f},
+    { 0.0f, 1.0f, -1.0f, 0.0f},
+    { 1.0f, 2.0f,  0.5f, 0.0f},
+    { 4.0f, 1.0f, -5.0f, 1.0f}
+  };
+  mat4 proj, inv;
+  vec4 corners[8], v;
+  vec3 box[2], min, max;
+  int  i, j;
+
+  glm_frustum_lh_zo(-1, 3, -3, 1, 2, 10, proj);
+  glm_mat4_inv(proj, inv);
+  glm_frustum_corners_zo(inv, corners);
+
+  glm_vec3_broadcast(FLT_MAX, min);
+  glm_vec3_broadcast(-FLT_MAX, max);
+  for (i = 0; i < 8; i++) {
+    glm_mat4_mulv(m, corners[i], v);
+    for (j = 0; j < 3; j++) {
+      min[j] = glm_min(min[j], v[j]);
+      max[j] = glm_max(max[j], v[j]);
+    }
+  }
+
+  GLM(frustum_box)(corners, m, box);
+  ASSERTIFY(test_assert_vec3_eq(box[0], min))
+  ASSERTIFY(test_assert_vec3_eq(box[1], max))
+
+  TEST_SUCCESS
+}

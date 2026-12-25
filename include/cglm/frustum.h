@@ -251,27 +251,20 @@ glm_frustum_center(CGLM_CONST vec4 corners[8], vec4 dest) {
 CGLM_INLINE
 void
 glm_frustum_box(CGLM_CONST vec4 corners[8], CGLM_CONST mat4 m, vec3 box[2]) {
-  vec4 v;
-  vec3 min, max;
+  vec4 min, max, v;
   int  i;
 
-  glm_vec3_broadcast(FLT_MAX, min);
-  glm_vec3_broadcast(-FLT_MAX, max);
+  glm_mat4_mulv(m, corners[0], min);
+  glm_vec4_copy(min, max);
 
-  for (i = 0; i < 8; i++) {
+  for (i = 1; i < 8; i++) {
     glm_mat4_mulv(m, corners[i], v);
-
-    min[0] = glm_min(min[0], v[0]);
-    min[1] = glm_min(min[1], v[1]);
-    min[2] = glm_min(min[2], v[2]);
-
-    max[0] = glm_max(max[0], v[0]);
-    max[1] = glm_max(max[1], v[1]);
-    max[2] = glm_max(max[2], v[2]);
+    glm_vec4_minv(min, v, min);
+    glm_vec4_maxv(max, v, max);
   }
 
-  glm_vec3_copy(min, box[0]);
-  glm_vec3_copy(max, box[1]);
+  glm_vec3(min, box[0]);
+  glm_vec3(max, box[1]);
 }
 
 /*!
