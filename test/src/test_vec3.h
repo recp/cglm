@@ -1196,6 +1196,11 @@ TEST_IMPL(GLM_PREFIX, vec3_maxv) {
   ASSERT(test_eq(v3[1], 11.0f))
   ASSERT(test_eq(v3[2], 11.0f))
 
+  GLM(vec3_maxv)(v5, v6, v5);
+  ASSERTIFY(test_assert_vec3_eq(v5, v1))
+  GLM(vec3_maxv)(v6, v7, v7);
+  ASSERTIFY(test_assert_vec3_eq(v7, v3))
+
   TEST_SUCCESS
 }
 
@@ -1220,6 +1225,11 @@ TEST_IMPL(GLM_PREFIX, vec3_minv) {
   ASSERT(test_eq(v3[0], 11.0f))
   ASSERT(test_eq(v3[1], -78.0f))
   ASSERT(test_eq(v3[2], 7.0f))
+
+  GLM(vec3_minv)(v5, v6, v5);
+  ASSERTIFY(test_assert_vec3_eq(v5, v1))
+  GLM(vec3_minv)(v6, v7, v7);
+  ASSERTIFY(test_assert_vec3_eq(v7, v3))
 
   TEST_SUCCESS
 }

@@ -894,9 +894,12 @@ glm_vec3_distance(const vec3 a, const vec3 b) {
 CGLM_INLINE
 void
 glm_vec3_maxv(const vec3 a, const vec3 b, vec3 dest) {
-  dest[0] = glm_max(a[0], b[0]);
-  dest[1] = glm_max(a[1], b[1]);
-  dest[2] = glm_max(a[2], b[2]);
+  vec3 v;
+
+  v[0] = glm_max(a[0], b[0]);
+  v[1] = glm_max(a[1], b[1]);
+  v[2] = glm_max(a[2], b[2]);
+  glm_vec3_copy(v, dest);
 }
 
 /*!
@@ -909,9 +912,12 @@ glm_vec3_maxv(const vec3 a, const vec3 b, vec3 dest) {
 CGLM_INLINE
 void
 glm_vec3_minv(const vec3 a, const vec3 b, vec3 dest) {
-  dest[0] = glm_min(a[0], b[0]);
-  dest[1] = glm_min(a[1], b[1]);
-  dest[2] = glm_min(a[2], b[2]);
+  vec3 v;
+
+  v[0] = glm_min(a[0], b[0]);
+  v[1] = glm_min(a[1], b[1]);
+  v[2] = glm_min(a[2], b[2]);
+  glm_vec3_copy(v, dest);
 }
 
 /*!
