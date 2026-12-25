@@ -92,9 +92,17 @@ TEST_IMPL(GLM_PREFIX, mat3_mul) {
 
   ASSERTIFY(test_assert_mat3_eq(m3, m4))
 
-  /* test pre compiled */
-  GLM(mat3_mul)(m1, m2, m3);
+  GLM(mat3_copy)(m1, m3);
+  GLM(mat3_mul)(m3, m2, m3);
   ASSERTIFY(test_assert_mat3_eq(m3, m4))
+
+  GLM(mat3_copy)(m2, m3);
+  GLM(mat3_mul)(m1, m3, m3);
+  ASSERTIFY(test_assert_mat3_eq(m3, m4))
+
+  GLM(mat3_mul)(m1, m1, m3);
+  GLM(mat3_mul)(m1, m1, m1);
+  ASSERTIFY(test_assert_mat3_eq(m1, m3))
 
   TEST_SUCCESS
 }
