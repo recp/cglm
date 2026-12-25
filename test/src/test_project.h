@@ -16,7 +16,7 @@ TEST_IMPL(GLM_PREFIX, unprojecti) {
   glm_translate_make(model, (vec3){0.0f, 0.0f, -10.0f});
   glm_lookat((vec3){0.0f, 0.0f, 0.0f}, pos, GLM_YUP, view);
 
-  glm_perspective_default(0.5f, proj);
+  glm_perspective(GLM_PI_4f, 0.5f, 0.1f, 100.0f, proj);
   glm_mat4_mulN((mat4 *[]){&proj, &view, &model}, 3, mvp);
 
   GLM(project)(pos, mvp, viewport, projected);
@@ -48,7 +48,7 @@ TEST_IMPL(GLM_PREFIX, unproject) {
   glm_translate_make(model, (vec3){0.0f, 0.0f, -10.0f});
   glm_lookat((vec3){0.0f, 0.0f, 0.0f}, pos, GLM_YUP, view);
 
-  glm_perspective_default(0.5f, proj);
+  glm_perspective(GLM_PI_4f, 0.5f, 0.1f, 100.0f, proj);
   glm_mat4_mulN((mat4 *[]){&proj, &view, &model}, 3, mvp);
 
   GLM(project)(pos, mvp, viewport, projected);
@@ -74,7 +74,7 @@ TEST_IMPL(GLM_PREFIX, project) {
   mat4 model, view, proj, mvp;
   vec4 viewport = {0.0f, 0.0f, 800.0f, 600.0f};
   vec3 pos      = {13.0f, 45.0f, 0.74f};
-  vec3 projected, unprojected;
+  vec3 projected, unprojected, back;
 
   glm_translate_make(model, (vec3){0.0f, 0.0f, -10.0f});
   glm_lookat((vec3){0.0f, 0.0f, 0.0f}, pos, GLM_YUP, view);
@@ -85,18 +85,11 @@ TEST_IMPL(GLM_PREFIX, project) {
   GLM(project)(pos, mvp, viewport, projected);
   GLM(unproject)(projected, mvp, viewport, unprojected);
 
-  /* unprojected of projected vector must be same as original one */
-  /* we used 0.01 because of projection floating point errors */
-
-#ifndef CGLM_FAST_MATH
-  ASSERT(fabsf(pos[0] - unprojected[0]) < 0.01f)
-  ASSERT(fabsf(pos[1] - unprojected[1]) < 0.01f)
-  ASSERT(fabsf(pos[2] - unprojected[2]) < 0.01f)
-#else
-  ASSERT(fabsf(pos[0] - unprojected[0]) < 0.1f)
-  ASSERT(fabsf(pos[1] - unprojected[1]) < 0.1f)
-  ASSERT(fabsf(pos[2] - unprojected[2]) < 0.1f)
-#endif
+  /* At z = 0.99989 a depth step exceeds 0.01 in view space. */
+  GLM(project)(unprojected, mvp, viewport, back);
+  ASSERT(fabsf(projected[0] - back[0]) < 0.1f)
+  ASSERT(fabsf(projected[1] - back[1]) < 0.1f)
+  ASSERT(test_eq(projected[2], back[2]))
 
   /* test with no projection */
   glm_mat4_identity(mvp);
@@ -107,6 +100,29 @@ TEST_IMPL(GLM_PREFIX, project) {
   ASSERT(test_eq(pos[0], unprojected[0]))
   ASSERT(test_eq(pos[1], unprojected[1]))
   ASSERT(test_eq(pos[2], unprojected[2]))
+
+  TEST_SUCCESS
+}
+
+TEST_IMPL(GLM_PREFIX, project_z) {
+  mat4  proj;
+  vec4  vp = {11.0f, 13.0f, 800.0f, 600.0f};
+  vec3  v = {0.0f, 0.0f, 0.0f}, p;
+  float depth[] = {0.01f, 0.1f, 1.0f, 10.0f, 45.0f, 100.0f};
+  float z;
+  int   i;
+
+  glm_perspective_default(0.5f, proj);
+  for (i = 0; i < 6; i++) {
+    v[2] = proj[2][3] * depth[i];
+    z    = (1.0f - 0.01f / depth[i]) / (1.0f - 0.01f / 100.0f);
+
+    GLM(project)(v, proj, vp, p);
+    ASSERT(test_eq(p[0], 411.0f))
+    ASSERT(test_eq(p[1], 313.0f))
+    ASSERT(test_eq(p[2], z))
+    ASSERT(test_eq(GLM(project_z)(v, proj), z))
+  }
 
   TEST_SUCCESS
 }
