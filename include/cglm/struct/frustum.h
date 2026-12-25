@@ -22,18 +22,34 @@
 #ifndef GLM_CUSTOM_CLIPSPACE
 
 /* near */
-#define GLMS_CSCOORD_LBN {-1.0f, -1.0f, -1.0f, 1.0f}
-#define GLMS_CSCOORD_LTN {-1.0f,  1.0f, -1.0f, 1.0f}
-#define GLMS_CSCOORD_RTN { 1.0f,  1.0f, -1.0f, 1.0f}
-#define GLMS_CSCOORD_RBN { 1.0f, -1.0f, -1.0f, 1.0f}
+#define GLMS_CSCOORD_LBN GLM_CSCOORD_LBN
+#define GLMS_CSCOORD_LTN GLM_CSCOORD_LTN
+#define GLMS_CSCOORD_RTN GLM_CSCOORD_RTN
+#define GLMS_CSCOORD_RBN GLM_CSCOORD_RBN
 
 /* far */
-#define GLMS_CSCOORD_LBF {-1.0f, -1.0f,  1.0f, 1.0f}
-#define GLMS_CSCOORD_LTF {-1.0f,  1.0f,  1.0f, 1.0f}
-#define GLMS_CSCOORD_RTF { 1.0f,  1.0f,  1.0f, 1.0f}
-#define GLMS_CSCOORD_RBF { 1.0f, -1.0f,  1.0f, 1.0f}
+#define GLMS_CSCOORD_LBF GLM_CSCOORD_LBF
+#define GLMS_CSCOORD_LTF GLM_CSCOORD_LTF
+#define GLMS_CSCOORD_RTF GLM_CSCOORD_RTF
+#define GLMS_CSCOORD_RBF GLM_CSCOORD_RBF
 
 #endif
+
+CGLM_INLINE
+void
+glms_frustum_planes_no(mat4s m, vec4s dest[6]) {
+  vec4 rawDest[6];
+  glm_frustum_planes_no(m.raw, rawDest);
+  glms_vec4_(pack)(dest, rawDest, 6);
+}
+
+CGLM_INLINE
+void
+glms_frustum_planes_zo(mat4s m, vec4s dest[6]) {
+  vec4 rawDest[6];
+  glm_frustum_planes_zo(m.raw, rawDest);
+  glms_vec4_(pack)(dest, rawDest, 6);
+}
 
 /*!
  * @brief extracts view frustum planes
@@ -58,6 +74,22 @@ glms_frustum_planes(mat4s m, vec4s dest[6]) {
   vec4 rawDest[6];
   glm_frustum_planes(m.raw, rawDest);
   glms_vec4_(pack)(dest, rawDest, 6);
+}
+
+CGLM_INLINE
+void
+glms_frustum_corners_no(mat4s invMat, vec4s dest[8]) {
+  vec4 rawDest[8];
+  glm_frustum_corners_no(invMat.raw, rawDest);
+  glms_vec4_(pack)(dest, rawDest, 8);
+}
+
+CGLM_INLINE
+void
+glms_frustum_corners_zo(mat4s invMat, vec4s dest[8]) {
+  vec4 rawDest[8];
+  glm_frustum_corners_zo(invMat.raw, rawDest);
+  glms_vec4_(pack)(dest, rawDest, 8);
 }
 
 /*!

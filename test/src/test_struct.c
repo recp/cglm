@@ -7,6 +7,29 @@
 
 #include "test_common.h"
 
+TEST_IMPL(frustums_clipspace) {
+  mat4s m = GLMS_MAT4_IDENTITY_INIT;
+  vec4s planes[6], corners[8];
+  vec4  lb = GLMS_CSCOORD_LBN;
+
+  glms_frustum_planes_no(m, planes);
+  glms_frustum_corners_no(m, corners);
+  ASSERT(test_eq(planes[GLM_NEAR].raw[3], 1.0f))
+  ASSERT(test_eq(corners[GLM_LBN].raw[2], -1.0f))
+
+  glms_frustum_planes_zo(m, planes);
+  glms_frustum_corners_zo(m, corners);
+  ASSERT(test_eq(planes[GLM_NEAR].raw[3], 0.0f))
+  ASSERT(test_eq(corners[GLM_LBN].raw[2], 0.0f))
+
+  glms_frustum_planes(m, planes);
+  glms_frustum_corners(m, corners);
+  ASSERT(test_eq(planes[GLM_NEAR].raw[3], -lb[2]))
+  ASSERTIFY(test_assert_vec4_eq(corners[GLM_LBN].raw, lb))
+
+  TEST_SUCCESS
+}
+
 TEST_IMPL(mat2x3s_zero_init) {
   mat2x3s mat2x3_zero   = GLMS_MAT2X3_ZERO_INIT;
   test_assert_mat2x3_eq_zero(mat2x3_zero.raw);

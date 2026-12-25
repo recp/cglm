@@ -19,7 +19,23 @@ glmc_frustum_planes(CGLM_CONST mat4 m, vec4 dest[6]);
 
 CGLM_EXPORT
 void
+glmc_frustum_planes_no(CGLM_CONST mat4 m, vec4 dest[6]);
+
+CGLM_EXPORT
+void
+glmc_frustum_planes_zo(CGLM_CONST mat4 m, vec4 dest[6]);
+
+CGLM_EXPORT
+void
 glmc_frustum_corners(CGLM_CONST mat4 invMat, vec4 dest[8]);
+
+CGLM_EXPORT
+void
+glmc_frustum_corners_no(CGLM_CONST mat4 invMat, vec4 dest[8]);
+
+CGLM_EXPORT
+void
+glmc_frustum_corners_zo(CGLM_CONST mat4 invMat, vec4 dest[8]);
 
 CGLM_EXPORT
 void

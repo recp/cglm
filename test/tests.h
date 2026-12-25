@@ -365,10 +365,14 @@ TEST_DECLARE(glmc_camera_decomp)
 TEST_DECLARE(glm_frustum)
 TEST_DECLARE(glm_frustum_lh)
 TEST_DECLARE(glm_ortho_aabb_lh)
+TEST_DECLARE(glm_frustum_clipspace)
+TEST_DECLARE(glm_frustum_defaults)
 
 TEST_DECLARE(glmc_frustum)
 TEST_DECLARE(glmc_frustum_lh)
 TEST_DECLARE(glmc_ortho_aabb_lh)
+TEST_DECLARE(glmc_frustum_clipspace)
+TEST_DECLARE(glmc_frustum_defaults)
 
 /* project */
 TEST_DECLARE(glm_unprojecti)
@@ -1225,6 +1229,7 @@ TEST_DECLARE(glmc_ivec4_clamp)
 TEST_DECLARE(glmc_ivec4_abs)
 
 /* structs */
+TEST_DECLARE(frustums_clipspace)
 TEST_DECLARE(mat2x3s_zero_init)
 TEST_DECLARE(mat2x3s_zero)
 TEST_DECLARE(mat2x4s_zero_init)
@@ -1602,10 +1607,14 @@ TEST_LIST {
   TEST_ENTRY(glm_frustum)
   TEST_ENTRY(glm_frustum_lh)
   TEST_ENTRY(glm_ortho_aabb_lh)
+  TEST_ENTRY(glm_frustum_clipspace)
+  TEST_ENTRY(glm_frustum_defaults)
   
   TEST_ENTRY(glmc_frustum)
   TEST_ENTRY(glmc_frustum_lh)
   TEST_ENTRY(glmc_ortho_aabb_lh)
+  TEST_ENTRY(glmc_frustum_clipspace)
+  TEST_ENTRY(glmc_frustum_defaults)
   
   /* project */
   TEST_ENTRY(glm_unprojecti)
@@ -2460,6 +2469,7 @@ TEST_LIST {
   TEST_ENTRY(glmc_ivec4_abs)
 
   /* structs */
+  TEST_ENTRY(frustums_clipspace)
   TEST_ENTRY(mat2x3s_zero_init)
   TEST_ENTRY(mat2x3s_zero)
   TEST_ENTRY(mat2x4s_zero_init)

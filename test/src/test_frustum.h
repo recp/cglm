@@ -74,3 +74,82 @@ TEST_IMPL(GLM_PREFIX, ortho_aabb_lh) {
 
   TEST_SUCCESS
 }
+
+TEST_IMPL(GLM_PREFIX, frustum_clipspace) {
+  mat4 proj[8], inv;
+  vec4 planes[6], corners[8], v;
+  vec3 box[2] = {{-0.1f, -0.1f, 0.0f}, {0.1f, 0.1f, 0.0f}};
+  float x[] = {-1.0f, -1.0f,  1.0f,  1.0f};
+  float y[] = {-1.0f,  1.0f,  1.0f, -1.0f};
+  float sign, z;
+  int   i, j, zo;
+
+  glm_frustum_rh_no(-1, 3, -3, 1, 2, 10, proj[0]);
+  glm_frustum_rh_zo(-1, 3, -3, 1, 2, 10, proj[1]);
+  glm_frustum_lh_no(-1, 3, -3, 1, 2, 10, proj[2]);
+  glm_frustum_lh_zo(-1, 3, -3, 1, 2, 10, proj[3]);
+  glm_ortho_rh_no(-1, 3, -3, 1, 2, 10, proj[4]);
+  glm_ortho_rh_zo(-1, 3, -3, 1, 2, 10, proj[5]);
+  glm_ortho_lh_no(-1, 3, -3, 1, 2, 10, proj[6]);
+  glm_ortho_lh_zo(-1, 3, -3, 1, 2, 10, proj[7]);
+
+  for (i = 0; i < 8; i++) {
+    zo   = i & 1;
+    sign = (i & 2) ? 1.0f : -1.0f;
+    glm_mat4_inv(proj[i], inv);
+    if (zo) {
+      GLM(frustum_planes_zo)(proj[i], planes);
+      GLM(frustum_corners_zo)(inv, corners);
+    } else {
+      GLM(frustum_planes_no)(proj[i], planes);
+      GLM(frustum_corners_no)(inv, corners);
+    }
+
+    for (j = 0; j < 6; j++)
+      ASSERT(test_eq(glm_vec3_norm(planes[j]), 1.0f))
+
+    ASSERT(test_eq(planes[GLM_NEAR][2], sign))
+    ASSERT(test_eq(planes[GLM_NEAR][3], -2.0f))
+    ASSERT(test_eq(planes[GLM_FAR][2], -sign))
+    ASSERT(test_eq(planes[GLM_FAR][3], 10.0f))
+
+    box[0][2] = box[1][2] = sign * 1.5f;
+    ASSERT(!glm_aabb_frustum(box, planes))
+    box[0][2] = box[1][2] = sign * 3.0f;
+    ASSERT(glm_aabb_frustum(box, planes))
+    box[0][2] = box[1][2] = sign * 11.0f;
+    ASSERT(!glm_aabb_frustum(box, planes))
+
+    for (j = 0; j < 8; j++) {
+      z = j >= 4 ? 1.0f : (zo ? 0.0f : -1.0f);
+      ASSERT(test_eq(corners[j][3], 1.0f))
+      glm_mat4_mulv(proj[i], corners[j], v);
+      ASSERT(test_eq(v[0] / v[3], x[j % 4]))
+      ASSERT(test_eq(v[1] / v[3], y[j % 4]))
+      ASSERT(test_eq(v[2] / v[3], z))
+    }
+  }
+
+  TEST_SUCCESS
+}
+
+TEST_IMPL(GLM_PREFIX, frustum_defaults) {
+  mat4 m = GLM_MAT4_IDENTITY_INIT;
+  vec4 planes[6], corners[8], lb = GLM_CSCOORD_LBN;
+  float z;
+
+#if CGLM_CONFIG_CLIP_CONTROL & CGLM_CLIP_CONTROL_ZO_BIT
+  z = 0.0f;
+#else
+  z = -1.0f;
+#endif
+
+  GLM(frustum_planes)(m, planes);
+  GLM(frustum_corners)(m, corners);
+  ASSERT(test_eq(planes[GLM_NEAR][3], -z))
+  ASSERT(test_eq(corners[GLM_LBN][2], z))
+  ASSERTIFY(test_assert_vec4_eq(corners[GLM_LBN], lb))
+  ASSERT(test_eq(corners[GLM_RTF][2], 1.0f))
+
+  TEST_SUCCESS
+}

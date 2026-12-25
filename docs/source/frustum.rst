@@ -5,33 +5,42 @@ frustum
 
 Header: cglm/frustum.h
 
-cglm provides convenient functions to extract frustum planes, corners...
-All extracted corners are **vec4** so you must create array of **vec4**
-not **vec3**. If you want to store them to save space you msut convert them
-yourself.
+Frustum planes and corners use the same depth range as the projection.
+The default is **NO** ([-1, 1]). Define ``CGLM_FORCE_DEPTH_ZERO_TO_ONE``
+before including cglm for **ZO** ([0, 1]). Both ranges work with left-handed
+and right-handed matrices.
 
-**vec4** is used to speed up functions need to corners. This is why frustum
-functions use *vec4* instead of *vec3*
+Use the ``_no`` or ``_zo`` functions to select the range for a specific matrix.
+The generic ``glmc_`` functions use the library's build configuration.
 
-Currently related-functions use [-1, 1] clip space configuration to extract
-corners but you can override it by prodiving **GLM_CUSTOM_CLIPSPACE** macro.
-If you provide it then you have to all bottom macros as *vec4*
+.. code-block:: c
 
-Current configuration:
+   vec4 planes[6], corners[8];
+   mat4 invViewProj;
+
+   glm_frustum_planes_zo(viewProj, planes);
+   glm_mat4_inv(viewProj, invViewProj);
+   glm_frustum_corners_zo(invViewProj, corners);
+
+To override the corners used by ``glm_frustum_corners``, define
+``GLM_CUSTOM_CLIPSPACE`` and provide all eight initializers below.
+The explicit variants and plane extraction keep their standard clip bounds.
+
+Default NO coordinates:
 
 .. code-block:: c
 
    /* near */
-   GLM_CSCOORD_LBN {-1.0f, -1.0f, -1.0f, 1.0f}
-   GLM_CSCOORD_LTN {-1.0f,  1.0f, -1.0f, 1.0f}
-   GLM_CSCOORD_RTN { 1.0f,  1.0f, -1.0f, 1.0f}
-   GLM_CSCOORD_RBN { 1.0f, -1.0f, -1.0f, 1.0f}
+   #define GLM_CSCOORD_LBN {-1.0f, -1.0f, -1.0f, 1.0f}
+   #define GLM_CSCOORD_LTN {-1.0f,  1.0f, -1.0f, 1.0f}
+   #define GLM_CSCOORD_RTN { 1.0f,  1.0f, -1.0f, 1.0f}
+   #define GLM_CSCOORD_RBN { 1.0f, -1.0f, -1.0f, 1.0f}
 
    /* far */
-   GLM_CSCOORD_LBF {-1.0f, -1.0f,  1.0f, 1.0f}
-   GLM_CSCOORD_LTF {-1.0f,  1.0f,  1.0f, 1.0f}
-   GLM_CSCOORD_RTF { 1.0f,  1.0f,  1.0f, 1.0f}
-   GLM_CSCOORD_RBF { 1.0f, -1.0f,  1.0f, 1.0f}
+   #define GLM_CSCOORD_LBF {-1.0f, -1.0f,  1.0f, 1.0f}
+   #define GLM_CSCOORD_LTF {-1.0f,  1.0f,  1.0f, 1.0f}
+   #define GLM_CSCOORD_RTF { 1.0f,  1.0f,  1.0f, 1.0f}
+   #define GLM_CSCOORD_RBF { 1.0f, -1.0f,  1.0f, 1.0f}
 
 
 Explain of short names:
@@ -71,13 +80,25 @@ Macros:
 Functions:
 
 1. :c:func:`glm_frustum_planes`
+#. :c:func:`glm_frustum_planes_no`
+#. :c:func:`glm_frustum_planes_zo`
 #. :c:func:`glm_frustum_corners`
+#. :c:func:`glm_frustum_corners_no`
+#. :c:func:`glm_frustum_corners_zo`
 #. :c:func:`glm_frustum_center`
 #. :c:func:`glm_frustum_box`
 #. :c:func:`glm_frustum_corners_at`
 
 Functions documentation
 ~~~~~~~~~~~~~~~~~~~~~~~
+
+.. c:function:: void glm_frustum_planes_no(mat4 m, vec4 dest[6])
+
+    Extracts planes for a [-1, 1] clip depth range.
+
+.. c:function:: void glm_frustum_planes_zo(mat4 m, vec4 dest[6])
+
+    Extracts planes for a [0, 1] clip depth range.
 
 .. c:function:: void  glm_frustum_planes(mat4 m, vec4 dest[6])
 
@@ -95,11 +116,19 @@ Functions documentation
 
        glm_mat4_mul(proj, view, viewProj);
 
-    Exracted planes order: [left, right, bottom, top, near, far]
+    Extracted plane order: [left, right, bottom, top, near, far]
 
     Parameters:
       | *[in]*  **m**     matrix
-      | *[out]* **dest**  exracted view frustum planes
+      | *[out]* **dest**  extracted view frustum planes
+
+.. c:function:: void glm_frustum_corners_no(mat4 invMat, vec4 dest[8])
+
+    Extracts corners for a [-1, 1] clip depth range.
+
+.. c:function:: void glm_frustum_corners_zo(mat4 invMat, vec4 dest[8])
+
+    Extracts corners for a [0, 1] clip depth range.
 
 .. c:function:: void  glm_frustum_corners(mat4 invMat, vec4 dest[8])
 
@@ -134,7 +163,7 @@ Functions documentation
 
     Parameters:
       | *[in]*  **invMat** matrix
-      | *[out]* **dest**   exracted view frustum corners
+      | *[out]* **dest**   extracted view frustum corners
 
 .. c:function:: void  glm_frustum_center(vec4 corners[8], vec4 dest)
 

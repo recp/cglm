@@ -36,11 +36,17 @@
    e.g.: define GLM_CSCOORD_LBN {0.0f, 0.0f, 1.0f, 1.0f} */
 #ifndef GLM_CUSTOM_CLIPSPACE
 
+#if CGLM_CONFIG_CLIP_CONTROL & CGLM_CLIP_CONTROL_ZO_BIT
+#  define GLM_CSCOORD_NEAR_Z  0.0f
+#else
+#  define GLM_CSCOORD_NEAR_Z -1.0f
+#endif
+
 /* near */
-#define GLM_CSCOORD_LBN {-1.0f, -1.0f, -1.0f, 1.0f}
-#define GLM_CSCOORD_LTN {-1.0f,  1.0f, -1.0f, 1.0f}
-#define GLM_CSCOORD_RTN { 1.0f,  1.0f, -1.0f, 1.0f}
-#define GLM_CSCOORD_RBN { 1.0f, -1.0f, -1.0f, 1.0f}
+#define GLM_CSCOORD_LBN {-1.0f, -1.0f, GLM_CSCOORD_NEAR_Z, 1.0f}
+#define GLM_CSCOORD_LTN {-1.0f,  1.0f, GLM_CSCOORD_NEAR_Z, 1.0f}
+#define GLM_CSCOORD_RTN { 1.0f,  1.0f, GLM_CSCOORD_NEAR_Z, 1.0f}
+#define GLM_CSCOORD_RBN { 1.0f, -1.0f, GLM_CSCOORD_NEAR_Z, 1.0f}
 
 /* far */
 #define GLM_CSCOORD_LBF {-1.0f, -1.0f,  1.0f, 1.0f}
@@ -49,6 +55,45 @@
 #define GLM_CSCOORD_RBF { 1.0f, -1.0f,  1.0f, 1.0f}
 
 #endif
+
+CGLM_INLINE
+void
+glm_frustum_planes_impl(CGLM_CONST mat4 m, bool zo, vec4 dest[6]) {
+  mat4 t;
+
+  glm_mat4_transpose_to(m, t);
+
+  glm_vec4_add(t[3], t[0], dest[0]); /* left   */
+  glm_vec4_sub(t[3], t[0], dest[1]); /* right  */
+  glm_vec4_add(t[3], t[1], dest[2]); /* bottom */
+  glm_vec4_sub(t[3], t[1], dest[3]); /* top    */
+
+  if (zo)
+    glm_vec4_copy(t[2], dest[GLM_NEAR]);
+  else
+    glm_vec4_add(t[3], t[2], dest[GLM_NEAR]);
+
+  glm_vec4_sub(t[3], t[2], dest[5]); /* far    */
+
+  glm_plane_normalize(dest[0]);
+  glm_plane_normalize(dest[1]);
+  glm_plane_normalize(dest[2]);
+  glm_plane_normalize(dest[3]);
+  glm_plane_normalize(dest[4]);
+  glm_plane_normalize(dest[5]);
+}
+
+CGLM_INLINE
+void
+glm_frustum_planes_no(CGLM_CONST mat4 m, vec4 dest[6]) {
+  glm_frustum_planes_impl(m, false, dest);
+}
+
+CGLM_INLINE
+void
+glm_frustum_planes_zo(CGLM_CONST mat4 m, vec4 dest[6]) {
+  glm_frustum_planes_impl(m, true, dest);
+}
 
 /*!
  * @brief extracts view frustum planes
@@ -62,7 +107,7 @@
  * Computing viewProj:
  *   glm_mat4_mul(proj, view, viewProj);
  *
- * Exracted planes order: [left, right, bottom, top, near, far]
+ * Extracted planes order: [left, right, bottom, top, near, far]
  *
  * @param[in]  m    matrix (see brief)
  * @param[out] dest extracted view frustum planes (see brief)
@@ -70,65 +115,19 @@
 CGLM_INLINE
 void
 glm_frustum_planes(CGLM_CONST mat4 m, vec4 dest[6]) {
-  mat4 t;
-
-  glm_mat4_transpose_to(m, t);
-
-  glm_vec4_add(t[3], t[0], dest[0]); /* left   */
-  glm_vec4_sub(t[3], t[0], dest[1]); /* right  */
-  glm_vec4_add(t[3], t[1], dest[2]); /* bottom */
-  glm_vec4_sub(t[3], t[1], dest[3]); /* top    */
-  glm_vec4_add(t[3], t[2], dest[4]); /* near   */
-  glm_vec4_sub(t[3], t[2], dest[5]); /* far    */
-
-  glm_plane_normalize(dest[0]);
-  glm_plane_normalize(dest[1]);
-  glm_plane_normalize(dest[2]);
-  glm_plane_normalize(dest[3]);
-  glm_plane_normalize(dest[4]);
-  glm_plane_normalize(dest[5]);
+#if CGLM_CONFIG_CLIP_CONTROL & CGLM_CLIP_CONTROL_ZO_BIT
+  glm_frustum_planes_zo(m, dest);
+#else
+  glm_frustum_planes_no(m, dest);
+#endif
 }
 
-/*!
- * @brief extracts view frustum corners using clip-space coordinates
- *
- * corners' space:
- *  1- if m = invViewProj: World Space
- *  2- if m = invMVP:      Object Space
- *
- * You probably want to extract corners in world space so use invViewProj
- * Computing invViewProj:
- *   glm_mat4_mul(proj, view, viewProj);
- *   ...
- *   glm_mat4_inv(viewProj, invViewProj);
- *
- * if you have a near coord at i index, you can get it's far coord by i + 4
- *
- * Find center coordinates:
- *   for (j = 0; j < 4; j++) {
- *     glm_vec3_center(corners[i], corners[i + 4], centerCorners[i]);
- *   }
- *
- * @param[in]  invMat matrix (see brief)
- * @param[out] dest   exracted view frustum corners (see brief)
- */
 CGLM_INLINE
 void
-glm_frustum_corners(CGLM_CONST mat4 invMat, vec4 dest[8]) {
+glm_frustum_corners_from_clip(CGLM_CONST mat4 invMat,
+                              CGLM_CONST vec4 csCoords[8],
+                              vec4 dest[8]) {
   vec4 c[8];
-
-  /* indexOf(nearCoord) = indexOf(farCoord) + 4 */
-  vec4 csCoords[8] = {
-    GLM_CSCOORD_LBN,
-    GLM_CSCOORD_LTN,
-    GLM_CSCOORD_RTN,
-    GLM_CSCOORD_RBN,
-
-    GLM_CSCOORD_LBF,
-    GLM_CSCOORD_LTF,
-    GLM_CSCOORD_RTF,
-    GLM_CSCOORD_RBF
-  };
 
   glm_mat4_mulv(invMat, csCoords[0], c[0]);
   glm_mat4_mulv(invMat, csCoords[1], c[1]);
@@ -147,6 +146,75 @@ glm_frustum_corners(CGLM_CONST mat4 invMat, vec4 dest[8]) {
   glm_vec4_scale(c[5], 1.0f / c[5][3], dest[5]);
   glm_vec4_scale(c[6], 1.0f / c[6][3], dest[6]);
   glm_vec4_scale(c[7], 1.0f / c[7][3], dest[7]);
+}
+
+CGLM_INLINE
+void
+glm_frustum_corners_z(CGLM_CONST mat4 invMat, float nearZ, vec4 dest[8]) {
+  vec4 coords[8] = {
+    {-1.0f, -1.0f, nearZ, 1.0f},
+    {-1.0f,  1.0f, nearZ, 1.0f},
+    { 1.0f,  1.0f, nearZ, 1.0f},
+    { 1.0f, -1.0f, nearZ, 1.0f},
+    {-1.0f, -1.0f,  1.0f, 1.0f},
+    {-1.0f,  1.0f,  1.0f, 1.0f},
+    { 1.0f,  1.0f,  1.0f, 1.0f},
+    { 1.0f, -1.0f,  1.0f, 1.0f}
+  };
+
+  glm_frustum_corners_from_clip(invMat, coords, dest);
+}
+
+CGLM_INLINE
+void
+glm_frustum_corners_no(CGLM_CONST mat4 invMat, vec4 dest[8]) {
+  glm_frustum_corners_z(invMat, -1.0f, dest);
+}
+
+CGLM_INLINE
+void
+glm_frustum_corners_zo(CGLM_CONST mat4 invMat, vec4 dest[8]) {
+  glm_frustum_corners_z(invMat, 0.0f, dest);
+}
+
+/*!
+ * @brief extracts view frustum corners using clip-space coordinates
+ *
+ * corners' space:
+ *  1- if m = invViewProj: World Space
+ *  2- if m = invMVP:      Object Space
+ *
+ * You probably want to extract corners in world space so use invViewProj
+ * Computing invViewProj:
+ *   glm_mat4_mul(proj, view, viewProj);
+ *   ...
+ *   glm_mat4_inv(viewProj, invViewProj);
+ *
+ * if you have a near coord at i index, you can get its far coord by i + 4
+ *
+ * Find center coordinates:
+ *   for (i = 0; i < 4; i++) {
+ *     glm_vec3_center(corners[i], corners[i + 4], centerCorners[i]);
+ *   }
+ *
+ * @param[in]  invMat matrix (see brief)
+ * @param[out] dest   extracted view frustum corners (see brief)
+ */
+CGLM_INLINE
+void
+glm_frustum_corners(CGLM_CONST mat4 invMat, vec4 dest[8]) {
+#ifdef GLM_CUSTOM_CLIPSPACE
+  vec4 coords[8] = {
+    GLM_CSCOORD_LBN, GLM_CSCOORD_LTN, GLM_CSCOORD_RTN, GLM_CSCOORD_RBN,
+    GLM_CSCOORD_LBF, GLM_CSCOORD_LTF, GLM_CSCOORD_RTF, GLM_CSCOORD_RBF
+  };
+
+  glm_frustum_corners_from_clip(invMat, coords, dest);
+#elif CGLM_CONFIG_CLIP_CONTROL & CGLM_CLIP_CONTROL_ZO_BIT
+  glm_frustum_corners_zo(invMat, dest);
+#else
+  glm_frustum_corners_no(invMat, dest);
+#endif
 }
 
 /*!
