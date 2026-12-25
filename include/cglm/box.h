@@ -134,17 +134,17 @@ glm_aabb_crop_until(CGLM_CONST vec3 box[2],
 CGLM_INLINE
 bool
 glm_aabb_frustum(CGLM_CONST vec3 box[2], CGLM_CONST vec4 planes[6]) {
+  vec3         v;
   const float *p;
-  float  dp;
-  int    i;
+  int          i;
 
   for (i = 0; i < 6; i++) {
-    p  = planes[i];
-    dp = p[0] * box[p[0] > 0.0f][0]
-       + p[1] * box[p[1] > 0.0f][1]
-       + p[2] * box[p[2] > 0.0f][2];
+    p    = planes[i];
+    v[0] = p[0] > 0.0f ? box[1][0] : box[0][0];
+    v[1] = p[1] > 0.0f ? box[1][1] : box[0][1];
+    v[2] = p[2] > 0.0f ? box[1][2] : box[0][2];
 
-    if (dp < -p[3])
+    if (glm_vec3_dot(p, v) < -p[3])
       return false;
   }
 
