@@ -49,7 +49,7 @@ glm_mat4x3_copy(CGLM_CONST mat4x3 src, mat4x3 dest) {
 /*!
  * @brief Zero out the mat4x3 (m).
  *
- * @param[in, out] mat4x3 (src, dest)
+ * @param[in, out] m mat4x3 (src, dest)
  */
 CGLM_INLINE
 void

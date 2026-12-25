@@ -48,7 +48,7 @@ glm_mat4x2_copy(CGLM_CONST mat4x2 src, mat4x2 dest) {
 /*!
  * @brief Zero out the mat4x2 (m).
  *
- * @param[in, out] mat4x2 (src, dest)
+ * @param[in, out] m mat4x2 (src, dest)
  */
 CGLM_INLINE
 void
@@ -127,7 +127,7 @@ glm_mat4x2_mulv(CGLM_CONST mat4x2 m, const vec4 v, vec2 dest) {
 /*!
  * @brief Transpose mat4x2 (src) and store in mat2x4 (dest).
  *
- * @param[in]  src  mat4x2 (left)
+ * @param[in]  m    mat4x2 (left)
  * @param[out] dest destination (result, mat2x4)
  */
 CGLM_INLINE

@@ -46,7 +46,7 @@ glm_mat2x3_copy(CGLM_CONST mat2x3 src, mat2x3 dest) {
 /*!
  * @brief Zero out the mat2x3 (m).
  *
- * @param[in, out] mat2x3 (src, dest)
+ * @param[in, out] m mat2x3 (src, dest)
  */
 CGLM_INLINE
 void
@@ -142,7 +142,7 @@ glm_mat2x3_transpose(CGLM_CONST mat2x3 src, mat3x2 dest) {
  * @brief Multiply mat2x3 (m) by scalar constant (s).
  *
  * @param[in, out] m (src, dest)
- * @param[in]      float (scalar)
+ * @param[in]      s float (scalar)
  */
 CGLM_INLINE
 void
