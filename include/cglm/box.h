@@ -23,31 +23,31 @@
 CGLM_INLINE
 void
 glm_aabb_transform(CGLM_CONST vec3 box[2], CGLM_CONST mat4 m, vec3 dest[2]) {
-  vec3 v[2], xa, xb, ya, yb, za, zb;
+  vec4 v[2], xa, xb, ya, yb, za, zb;
 
-  glm_vec3_scale(m[0], box[0][0], xa);
-  glm_vec3_scale(m[0], box[1][0], xb);
+  glm_vec4_scale(m[0], box[0][0], xa);
+  glm_vec4_scale(m[0], box[1][0], xb);
 
-  glm_vec3_scale(m[1], box[0][1], ya);
-  glm_vec3_scale(m[1], box[1][1], yb);
+  glm_vec4_scale(m[1], box[0][1], ya);
+  glm_vec4_scale(m[1], box[1][1], yb);
 
-  glm_vec3_scale(m[2], box[0][2], za);
-  glm_vec3_scale(m[2], box[1][2], zb);
+  glm_vec4_scale(m[2], box[0][2], za);
+  glm_vec4_scale(m[2], box[1][2], zb);
 
   /* translation + min(xa, xb) + min(ya, yb) + min(za, zb) */
-  glm_vec3(m[3], v[0]);
-  glm_vec3_minadd(xa, xb, v[0]);
-  glm_vec3_minadd(ya, yb, v[0]);
-  glm_vec3_minadd(za, zb, v[0]);
+  glm_vec4_copy(m[3], v[0]);
+  glm_vec4_minadd(xa, xb, v[0]);
+  glm_vec4_minadd(ya, yb, v[0]);
+  glm_vec4_minadd(za, zb, v[0]);
 
   /* translation + max(xa, xb) + max(ya, yb) + max(za, zb) */
-  glm_vec3(m[3], v[1]);
-  glm_vec3_maxadd(xa, xb, v[1]);
-  glm_vec3_maxadd(ya, yb, v[1]);
-  glm_vec3_maxadd(za, zb, v[1]);
+  glm_vec4_copy(m[3], v[1]);
+  glm_vec4_maxadd(xa, xb, v[1]);
+  glm_vec4_maxadd(ya, yb, v[1]);
+  glm_vec4_maxadd(za, zb, v[1]);
 
-  glm_vec3_copy(v[0], dest[0]);
-  glm_vec3_copy(v[1], dest[1]);
+  glm_vec3(v[0], dest[0]);
+  glm_vec3(v[1], dest[1]);
 }
 
 /*!
