@@ -102,6 +102,18 @@ glm_mat4_mulv_neon(CGLM_CONST mat4 m, const vec4 v, vec4 dest) {
   vst1q_f32(dest, l0);
 }
 
+#if CGLM_ARM64
+CGLM_INLINE
+float32x4_t
+glmm_det2_neon(float32x4_t a, float32x4_t b, float32x4_t c, float32x4_t d) {
+  float32x4_t ad;
+
+  /* subtract the rounding error of a*d from (a*d - b*c) */
+  ad = vmulq_f32(a, d);
+  return vsubq_f32(vfmsq_f32(ad, b, c), vfmsq_f32(ad, a, d));
+}
+#endif
+
 CGLM_INLINE
 float
 glm_mat4_det_neon(CGLM_CONST mat4 mat) {
@@ -130,9 +142,9 @@ glm_mat4_det_neon(CGLM_CONST mat4 mat) {
   v5 = vextq_f32(v0, v3, 2);          /* p h k c */
 
   /* t0 = [c2, c1, c4, c3], t1 = [c12, c11, c6, c5], t2 = [c8, c7, c10, c9] */
-  t0 = vfmsq_f32(vmulq_f32(v5, v3), v4, v2);
-  t1 = vfmsq_f32(vmulq_f32(a1_0, a2_1), a1_1, a2_0);
-  t2 = vfmsq_f32(vmulq_f32(a1_0, v1), v0, a2_0);
+  t0 = glmm_det2_neon(v5, v4, v2, v3);
+  t1 = glmm_det2_neon(a1_0, a1_1, a2_0, a2_1);
+  t2 = glmm_det2_neon(a1_0, v0, a2_0, v1);
 
   /* det = (c2*c7 + c1*c8 + c4*c9 + c3*c10) - (c12*c5 + c11*c6) */
   v0 = vmulq_f32(t0, vrev64q_f32(t2));
