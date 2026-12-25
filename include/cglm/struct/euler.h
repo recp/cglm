@@ -41,6 +41,15 @@
 #include "../types-struct.h"
 #include "../euler.h"
 
+#if defined(CGLM_CLIPSPACE_INCLUDE_ALL)
+#  include "handed/euler_to_quat_lh.h"
+#  include "handed/euler_to_quat_rh.h"
+#elif defined(CGLM_FORCE_LEFT_HANDED)
+#  include "handed/euler_to_quat_lh.h"
+#else
+#  include "handed/euler_to_quat_rh.h"
+#endif
+
 /*!
  * @brief extract euler angles (in radians) using xyz order
  *

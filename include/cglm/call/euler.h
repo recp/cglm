@@ -73,6 +73,53 @@ CGLM_EXPORT
 void
 glmc_euler_zyx_quat(const vec3 angles, versor dest);
 
+CGLM_EXPORT
+void
+glmc_euler_xyz_quat_rh(const vec3 angles, versor dest);
+
+CGLM_EXPORT
+void
+glmc_euler_xzy_quat_rh(const vec3 angles, versor dest);
+
+CGLM_EXPORT
+void
+glmc_euler_yxz_quat_rh(const vec3 angles, versor dest);
+
+CGLM_EXPORT
+void
+glmc_euler_yzx_quat_rh(const vec3 angles, versor dest);
+
+CGLM_EXPORT
+void
+glmc_euler_zxy_quat_rh(const vec3 angles, versor dest);
+
+CGLM_EXPORT
+void
+glmc_euler_zyx_quat_rh(const vec3 angles, versor dest);
+
+CGLM_EXPORT
+void
+glmc_euler_xyz_quat_lh(const vec3 angles, versor dest);
+
+CGLM_EXPORT
+void
+glmc_euler_xzy_quat_lh(const vec3 angles, versor dest);
+
+CGLM_EXPORT
+void
+glmc_euler_yxz_quat_lh(const vec3 angles, versor dest);
+
+CGLM_EXPORT
+void
+glmc_euler_yzx_quat_lh(const vec3 angles, versor dest);
+
+CGLM_EXPORT
+void
+glmc_euler_zxy_quat_lh(const vec3 angles, versor dest);
+
+CGLM_EXPORT
+void
+glmc_euler_zyx_quat_lh(const vec3 angles, versor dest);
 
 #ifdef __cplusplus
 }

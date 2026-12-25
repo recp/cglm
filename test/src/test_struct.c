@@ -18,6 +18,42 @@ TEST_IMPL(pickmatrixs) {
   TEST_SUCCESS
 }
 
+TEST_IMPL(eulers_handed) {
+  vec3s   angles = {{0.35f, -0.5f, 0.75f}};
+  versors q, lh, rh;
+  versor  expected;
+
+#if CGLM_CONFIG_CLIP_CONTROL & CGLM_CLIP_CONTROL_LH_BIT
+#  define SELECT_QUAT lh
+#else
+#  define SELECT_QUAT rh
+#endif
+
+#define CHECK_ORDER(order)                                                    \
+  lh = glms_euler_ ## order ## _quat_lh(angles);                             \
+  rh = glms_euler_ ## order ## _quat_rh(angles);                             \
+  glm_euler_ ## order ## _quat_lh(angles.raw, expected);                     \
+  ASSERTIFY(test_assert_quat_eq(lh.raw, expected))                           \
+  glm_euler_ ## order ## _quat_rh(angles.raw, expected);                     \
+  ASSERTIFY(test_assert_quat_eq(rh.raw, expected))                           \
+  q = glms_euler_ ## order ## _quat(angles);                                 \
+  ASSERTIFY(test_assert_quat_eq(q.raw, SELECT_QUAT.raw))                     \
+  glmc_euler_ ## order ## _quat(angles.raw, expected);                       \
+  ASSERTIFY(test_assert_quat_eq(expected, SELECT_QUAT.raw))
+
+  CHECK_ORDER(xyz)
+  CHECK_ORDER(xzy)
+  CHECK_ORDER(yxz)
+  CHECK_ORDER(yzx)
+  CHECK_ORDER(zxy)
+  CHECK_ORDER(zyx)
+
+#undef CHECK_ORDER
+#undef SELECT_QUAT
+
+  TEST_SUCCESS
+}
+
 TEST_IMPL(frustums_clipspace) {
   mat4s m = GLMS_MAT4_IDENTITY_INIT;
   vec4s planes[6], corners[8], split[4];

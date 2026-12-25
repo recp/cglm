@@ -44,7 +44,7 @@ TEST_IMPL(GLM_PREFIX, euler_xyz_quat_rh) {
     glm_quat_copy(expected, tmp);
     glm_quat_mul(tmp, rot_z, expected);
 
-    glm_euler_xyz_quat_rh(angles, result);
+    GLM(euler_xyz_quat_rh)(angles, result);
 
     /* verify if the magnitude of the quaternion stays 1 */
     ASSERT(test_eq(glm_quat_norm(result), 1.0f))
@@ -84,7 +84,7 @@ TEST_IMPL(GLM_PREFIX, euler_xyz_quat_rh) {
         glm_quat_mul(tmp, rot_z, expected);
     
         /* use my function to get the quaternion */
-        glm_euler_xyz_quat_rh(angles, result);
+        GLM(euler_xyz_quat_rh)(angles, result);
 
         /* verify if the magnitude of the quaternion stays 1 */
         ASSERT(test_eq(glm_quat_norm(result), 1.0f))
@@ -138,7 +138,7 @@ TEST_IMPL(GLM_PREFIX, euler_xzy_quat_rh) {
     glm_quat_copy(expected, tmp);
     glm_quat_mul(tmp, rot_y, expected);
 
-    glm_euler_xzy_quat_rh(angles, result);
+    GLM(euler_xzy_quat_rh)(angles, result);
 
     /* verify if the magnitude of the quaternion stays 1 */
     ASSERT(test_eq(glm_quat_norm(result), 1.0f))
@@ -178,7 +178,7 @@ TEST_IMPL(GLM_PREFIX, euler_xzy_quat_rh) {
         glm_quat_mul(tmp, rot_y, expected);
 
         /* use my function to get the quaternion */
-        glm_euler_xzy_quat_rh(angles, result);
+        GLM(euler_xzy_quat_rh)(angles, result);
 
         /* verify if the magnitude of the quaternion stays 1 */
         ASSERT(test_eq(glm_quat_norm(result), 1.0f))
@@ -232,7 +232,7 @@ TEST_IMPL(GLM_PREFIX, euler_yxz_quat_rh) {
     glm_quat_copy(expected, tmp);
     glm_quat_mul(tmp, rot_z, expected);
 
-    glm_euler_yxz_quat_rh(angles, result);
+    GLM(euler_yxz_quat_rh)(angles, result);
 
     /* verify if the magnitude of the quaternion stays 1 */
     ASSERT(test_eq(glm_quat_norm(result), 1.0f))
@@ -272,7 +272,7 @@ TEST_IMPL(GLM_PREFIX, euler_yxz_quat_rh) {
         glm_quat_mul(tmp, rot_z, expected);
 
         /* use my function to get the quaternion */
-        glm_euler_yxz_quat_rh(angles, result);
+        GLM(euler_yxz_quat_rh)(angles, result);
 
         /* verify if the magnitude of the quaternion stays 1 */
         ASSERT(test_eq(glm_quat_norm(result), 1.0f))
@@ -326,7 +326,7 @@ TEST_IMPL(GLM_PREFIX, euler_yzx_quat_rh) {
     glm_quat_copy(expected, tmp);
     glm_quat_mul(tmp, rot_x, expected);
 
-    glm_euler_yzx_quat_rh(angles, result);
+    GLM(euler_yzx_quat_rh)(angles, result);
 
     /* verify if the magnitude of the quaternion stays 1 */
     ASSERT(test_eq(glm_quat_norm(result), 1.0f))
@@ -366,7 +366,7 @@ TEST_IMPL(GLM_PREFIX, euler_yzx_quat_rh) {
         glm_quat_mul(tmp, rot_x, expected);
 
         /* use my function to get the quaternion */
-        glm_euler_yzx_quat_rh(angles, result);
+        GLM(euler_yzx_quat_rh)(angles, result);
 
         /* verify if the magnitude of the quaternion stays 1 */
         ASSERT(test_eq(glm_quat_norm(result), 1.0f))
@@ -420,7 +420,7 @@ TEST_IMPL(GLM_PREFIX, euler_zxy_quat_rh) {
     glm_quat_copy(expected, tmp);
     glm_quat_mul(tmp, rot_y, expected);
 
-    glm_euler_zxy_quat_rh(angles, result);
+    GLM(euler_zxy_quat_rh)(angles, result);
 
     /* verify if the magnitude of the quaternion stays 1 */
     ASSERT(test_eq(glm_quat_norm(result), 1.0f))
@@ -460,7 +460,7 @@ TEST_IMPL(GLM_PREFIX, euler_zxy_quat_rh) {
         glm_quat_mul(tmp, rot_y, expected);
 
         /* use my function to get the quaternion */
-        glm_euler_zxy_quat_rh(angles, result);
+        GLM(euler_zxy_quat_rh)(angles, result);
 
         /* verify if the magnitude of the quaternion stays 1 */
         ASSERT(test_eq(glm_quat_norm(result), 1.0f))
@@ -514,7 +514,7 @@ TEST_IMPL(GLM_PREFIX, euler_zyx_quat_rh) {
     glm_quat_copy(expected, tmp);
     glm_quat_mul(tmp, rot_x, expected);
 
-    glm_euler_zyx_quat_rh(angles, result);
+    GLM(euler_zyx_quat_rh)(angles, result);
 
     /* verify if the magnitude of the quaternion stays 1 */
     ASSERT(test_eq(glm_quat_norm(result), 1.0f))
@@ -554,7 +554,7 @@ TEST_IMPL(GLM_PREFIX, euler_zyx_quat_rh) {
         glm_quat_mul(tmp, rot_x, expected);
 
         /* use my function to get the quaternion */
-        glm_euler_zyx_quat_rh(angles, result);
+        GLM(euler_zyx_quat_rh)(angles, result);
 
         /* verify if the magnitude of the quaternion stays 1 */
         ASSERT(test_eq(glm_quat_norm(result), 1.0f))

@@ -7,6 +7,8 @@
 
 #include "../include/cglm/cglm.h"
 #include "../include/cglm/call.h"
+#include "../include/cglm/handed/euler_to_quat_lh.h"
+#include "../include/cglm/handed/euler_to_quat_rh.h"
 
 CGLM_EXPORT
 void
@@ -96,4 +98,76 @@ CGLM_EXPORT
 void
 glmc_euler_zyx_quat(const vec3 angles, versor dest) {
   glm_euler_zyx_quat(angles, dest);
+}
+
+CGLM_EXPORT
+void
+glmc_euler_xyz_quat_rh(const vec3 angles, versor dest) {
+  glm_euler_xyz_quat_rh(angles, dest);
+}
+
+CGLM_EXPORT
+void
+glmc_euler_xzy_quat_rh(const vec3 angles, versor dest) {
+  glm_euler_xzy_quat_rh(angles, dest);
+}
+
+CGLM_EXPORT
+void
+glmc_euler_yxz_quat_rh(const vec3 angles, versor dest) {
+  glm_euler_yxz_quat_rh(angles, dest);
+}
+
+CGLM_EXPORT
+void
+glmc_euler_yzx_quat_rh(const vec3 angles, versor dest) {
+  glm_euler_yzx_quat_rh(angles, dest);
+}
+
+CGLM_EXPORT
+void
+glmc_euler_zxy_quat_rh(const vec3 angles, versor dest) {
+  glm_euler_zxy_quat_rh(angles, dest);
+}
+
+CGLM_EXPORT
+void
+glmc_euler_zyx_quat_rh(const vec3 angles, versor dest) {
+  glm_euler_zyx_quat_rh(angles, dest);
+}
+
+CGLM_EXPORT
+void
+glmc_euler_xyz_quat_lh(const vec3 angles, versor dest) {
+  glm_euler_xyz_quat_lh(angles, dest);
+}
+
+CGLM_EXPORT
+void
+glmc_euler_xzy_quat_lh(const vec3 angles, versor dest) {
+  glm_euler_xzy_quat_lh(angles, dest);
+}
+
+CGLM_EXPORT
+void
+glmc_euler_yxz_quat_lh(const vec3 angles, versor dest) {
+  glm_euler_yxz_quat_lh(angles, dest);
+}
+
+CGLM_EXPORT
+void
+glmc_euler_yzx_quat_lh(const vec3 angles, versor dest) {
+  glm_euler_yzx_quat_lh(angles, dest);
+}
+
+CGLM_EXPORT
+void
+glmc_euler_zxy_quat_lh(const vec3 angles, versor dest) {
+  glm_euler_zxy_quat_lh(angles, dest);
+}
+
+CGLM_EXPORT
+void
+glmc_euler_zyx_quat_lh(const vec3 angles, versor dest) {
+  glm_euler_zyx_quat_lh(angles, dest);
 }

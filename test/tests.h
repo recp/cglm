@@ -1234,6 +1234,7 @@ TEST_DECLARE(glmc_ivec4_abs)
 
 /* structs */
 TEST_DECLARE(pickmatrixs)
+TEST_DECLARE(eulers_handed)
 TEST_DECLARE(frustums_clipspace)
 TEST_DECLARE(mat2x3s_zero_init)
 TEST_DECLARE(mat2x3s_zero)
@@ -2479,6 +2480,7 @@ TEST_LIST {
 
   /* structs */
   TEST_ENTRY(pickmatrixs)
+  TEST_ENTRY(eulers_handed)
   TEST_ENTRY(frustums_clipspace)
   TEST_ENTRY(mat2x3s_zero_init)
   TEST_ENTRY(mat2x3s_zero)

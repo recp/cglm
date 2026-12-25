@@ -7,26 +7,26 @@
 
 /*
  Functions:
-   CGLM_INLINE void glms_euler_xyz_quat_rh(vec3 angles, versor dest);
-   CGLM_INLINE void glms_euler_xzy_quat_rh(vec3 angles, versor dest);
-   CGLM_INLINE void glms_euler_yxz_quat_rh(vec3 angles, versor dest);
-   CGLM_INLINE void glms_euler_yzx_quat_rh(vec3 angles, versor dest);
-   CGLM_INLINE void glms_euler_zxy_quat_rh(vec3 angles, versor dest);
-   CGLM_INLINE void glms_euler_zyx_quat_rh(vec3 angles, versor dest);
+   CGLM_INLINE versors glms_euler_xyz_quat_rh(vec3s angles);
+   CGLM_INLINE versors glms_euler_xzy_quat_rh(vec3s angles);
+   CGLM_INLINE versors glms_euler_yxz_quat_rh(vec3s angles);
+   CGLM_INLINE versors glms_euler_yzx_quat_rh(vec3s angles);
+   CGLM_INLINE versors glms_euler_zxy_quat_rh(vec3s angles);
+   CGLM_INLINE versors glms_euler_zyx_quat_rh(vec3s angles);
  */
 
 #ifndef cglms_euler_to_quat_rh_h
 #define cglms_euler_to_quat_rh_h
 
-#include "../common.h"
-
+#include "../../types-struct.h"
+#include "../../handed/euler_to_quat_rh.h"
 
 /*!
  * @brief creates NEW quaternion using rotation angles and does
  *        rotations in x y z order in right hand (roll pitch yaw)
  * 
  * @param[in]   angles angles x y z (radians)
- * @param[out]  dest   quaternion
+ * @returns quaternion
  */
 CGLM_INLINE
 versors
@@ -41,7 +41,7 @@ glms_euler_xyz_quat_rh(vec3s angles) {
  *        rotations in x z y order in right hand (roll yaw pitch)
  * 
  * @param[in]   angles angles x y z (radians)
- * @param[out]  dest   quaternion
+ * @returns quaternion
  */
 CGLM_INLINE
 versors
@@ -56,7 +56,7 @@ glms_euler_xzy_quat_rh(vec3s angles) {
  *        rotations in y x z order in right hand (pitch roll yaw)
  * 
  * @param[in]   angles angles x y z (radians)
- * @param[out]  dest   quaternion
+ * @returns quaternion
  */
 CGLM_INLINE
 versors
@@ -71,7 +71,7 @@ glms_euler_yxz_quat_rh(vec3s angles) {
  *        rotations in y z x order in right hand (pitch yaw roll)
  * 
  * @param[in]   angles angles x y z (radians)
- * @param[out]  dest   quaternion
+ * @returns quaternion
  */
 CGLM_INLINE
 versors
@@ -86,7 +86,7 @@ glms_euler_yzx_quat_rh(vec3s angles) {
  *        rotations in z x y order in right hand (yaw roll pitch)
  * 
  * @param[in]   angles angles x y z (radians)
- * @param[out]  dest   quaternion
+ * @returns quaternion
  */
 CGLM_INLINE
 versors
@@ -101,7 +101,7 @@ glms_euler_zxy_quat_rh(vec3s angles) {
  *        rotations in z y x order in right hand (yaw pitch roll)
  * 
  * @param[in]   angles angles x y z (radians)
- * @param[out]  dest   quaternion
+ * @returns quaternion
  */
 CGLM_INLINE
 versors
