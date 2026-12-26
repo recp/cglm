@@ -12,6 +12,7 @@
 #include "vec3.h"
 #include "vec4.h"
 #include "mat4.h"
+#include "affine.h"
 
 #ifndef CGLM_CLIPSPACE_INCLUDE_ALL
 #  if CGLM_CONFIG_CLIP_CONTROL & CGLM_CLIP_CONTROL_ZO_BIT

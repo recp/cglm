@@ -47,7 +47,7 @@ glm_mat2x4_copy(CGLM_CONST mat2x4 src, mat2x4 dest) {
 /*!
  * @brief Zero out the mat2x4 (m).
  *
- * @param[in, out] mat2x4 (src, dest)
+ * @param[in, out] m mat2x4 (src, dest)
  */
 CGLM_INLINE
 void

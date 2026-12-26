@@ -24,6 +24,7 @@
 #define cglm_mat3x4_h
 
 #include "common.h"
+#include "vec4.h"
 
 #define GLM_MAT3X4_ZERO_INIT {{0.0f, 0.0f, 0.0f, 0.0f}, \
                               {0.0f, 0.0f, 0.0f, 0.0f}, \
@@ -49,7 +50,7 @@ glm_mat3x4_copy(CGLM_CONST mat3x4 src, mat3x4 dest) {
 /*!
  * @brief Zero out the mat3x4 (m).
  *
- * @param[in, out] mat3x4 (src, dest)
+ * @param[in, out] m mat3x4 (src, dest)
  */
 CGLM_INLINE
 void

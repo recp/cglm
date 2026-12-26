@@ -24,6 +24,7 @@
 #define cglm_mat3x2_h
 
 #include "common.h"
+#include "vec2.h"
 
 #define GLM_MAT3X2_ZERO_INIT {{0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}}
 
@@ -47,7 +48,7 @@ glm_mat3x2_copy(CGLM_CONST mat3x2 src, mat3x2 dest) {
 /*!
  * @brief Zero out the mat3x2 (m).
  *
- * @param[in, out] mat3x2 (src, dest)
+ * @param[in, out] m mat3x2 (src, dest)
  */
 CGLM_INLINE
 void

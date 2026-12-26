@@ -105,6 +105,40 @@ glm_mat4_mulv_neon(CGLM_CONST mat4 m, const vec4 v, vec4 dest) {
 CGLM_INLINE
 float
 glm_mat4_det_neon(CGLM_CONST mat4 mat) {
+#if CGLM_ARM64
+  float32x4_t r0, r1, r2, r3,
+              a1_0, a1_1, a2_0, a2_1,
+              v0, v1, v2, v3, v4, v5,
+              t0, t1, t2;
+
+  /* 127 <- 0 */
+  r0 = glmm_load(mat[0]); /* d c b a */
+  r1 = glmm_load(mat[1]); /* h g f e */
+  r2 = glmm_load(mat[2]); /* l k j i */
+  r3 = glmm_load(mat[3]); /* p o n m */
+
+  a1_0 = vzip1q_f32(r0, r2);          /* j b i a */
+  a1_1 = vzip2q_f32(r0, r2);          /* l d k c */
+  a2_0 = vzip1q_f32(r1, r3);          /* n f m e */
+  a2_1 = vzip2q_f32(r1, r3);          /* p h o g */
+
+  v0 = vextq_f32(a1_0, a1_1, 2);      /* k c j b */
+  v1 = vextq_f32(a2_0, a2_1, 2);      /* o g n f */
+  v2 = vextq_f32(a1_1, a2_0, 2);      /* m e l d */
+  v3 = vextq_f32(a2_1, a1_0, 2);      /* i a p h */
+  v4 = vextq_f32(v1, v2, 2);          /* l d o g */
+  v5 = vextq_f32(v0, v3, 2);          /* p h k c */
+
+  /* t0 = [c2, c1, c4, c3], t1 = [c12, c11, c6, c5], t2 = [c8, c7, c10, c9] */
+  t0 = vfmsq_f32(vmulq_f32(v5, v3), v4, v2);
+  t1 = vfmsq_f32(vmulq_f32(a1_0, a2_1), a1_1, a2_0);
+  t2 = vfmsq_f32(vmulq_f32(a1_0, v1), v0, a2_0);
+
+  /* det = (c2*c7 + c1*c8 + c4*c9 + c3*c10) - (c12*c5 + c11*c6) */
+  v0 = vmulq_f32(t0, vrev64q_f32(t2));
+  return vaddvq_f32(v0)
+       - vaddv_f32(vmul_f32(vget_low_f32(t1), vrev64_f32(vget_high_f32(t1))));
+#else
   float32x4_t   r0, r1, r2, r3, x0, x1, x2;
   float32x2_t   ij, op, mn, kl, nn, mm, jj, ii, gh, ef, t12, t34;
   float32x4x2_t a1;
@@ -170,6 +204,7 @@ glm_mat4_det_neon(CGLM_CONST mat4 mat) {
   x2 = glmm_xor(x2, x3);
 
   return glmm_hadd(vmulq_f32(x2, r0));
+#endif
 }
 
 /* old one */

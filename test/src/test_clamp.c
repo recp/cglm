@@ -6,6 +6,7 @@
  */
 
 #include "test_common.h"
+#include <limits.h>
 
 TEST_IMPL(clamp) {
   vec3 v3 = {15.07f, 0.4f, 17.3f};
@@ -27,5 +28,17 @@ TEST_IMPL(clamp) {
   ASSERT(glm_eq(v4[2], 1.5f))
   ASSERT(glm_eq(v4[3], 1.5f))
   
+  TEST_SUCCESS
+}
+
+TEST_IMPL(sign) {
+  ASSERT(glm_sign(0)        == 0)
+  ASSERT(glm_sign(1)        == 1)
+  ASSERT(glm_sign(-1)       == -1)
+  ASSERT(glm_sign(42)       == 1)
+  ASSERT(glm_sign(-42)      == -1)
+  ASSERT(glm_sign(INT_MAX)  == 1)
+  ASSERT(glm_sign(INT_MIN)  == -1)
+
   TEST_SUCCESS
 }

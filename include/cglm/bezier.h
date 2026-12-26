@@ -9,6 +9,7 @@
 #define cglm_bezier_h
 
 #include "common.h"
+#include "util.h"
 
 #define GLM_BEZIER_MAT_INIT  {{-1.0f,  3.0f, -3.0f,  1.0f},                   \
                               { 3.0f, -6.0f,  3.0f,  0.0f},                   \

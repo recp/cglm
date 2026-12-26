@@ -15,27 +15,20 @@
 CGLM_INLINE
 void
 glm_mat2_mul_wasm(CGLM_CONST mat2 m1, CGLM_CONST mat2 m2, mat2 dest) {
-  glmm_128 x0, x1, x2, x3, x4;
+  glmm_128 l0, l1, r, v;
 
-  x1 = glmm_load(m1[0]); /* d c b a */
-  x2 = glmm_load(m2[0]); /* h g f e */
+  l0 = wasm_v128_load64_splat(m1[0]);
+  l1 = wasm_v128_load64_splat(m1[1]);
+  r  = glmm_load(m2[0]);
 
-  x3 = glmm_shuff1(x2, 2, 2, 0, 0);
-  x4 = glmm_shuff1(x2, 3, 3, 1, 1);
-  /* x0 = _mm_movelh_ps(x1, x1); */
-  x0 = wasm_i32x4_shuffle(x1, x1, 0, 1, 4, 5);
-  /* x2 = _mm_movehl_ps(x1, x1); */
-  x2 = wasm_i32x4_shuffle(x1, x1, 6, 7, 2, 3);
-
-  /*
-   dest[0][0] = a * e + c * f;
-   dest[0][1] = b * e + d * f;
-   dest[1][0] = a * g + c * h;
-   dest[1][1] = b * g + d * h;
-   */
-  x0 = glmm_fmadd(x0, x3, wasm_f32x4_mul(x2, x4));
-
-  glmm_store(dest[0], x0);
+  /* [a b a b] * [e e g g] + [c d c d] * [f f h h]:
+     dest[0][0] = a * e + c * f;
+     dest[0][1] = b * e + d * f;
+     dest[1][0] = a * g + c * h;
+     dest[1][1] = b * g + d * h; */
+  v = wasm_f32x4_mul(l1, glmm_shuff1(r, 3, 3, 1, 1));
+  v = glmm_fmadd(l0, glmm_shuff1(r, 2, 2, 0, 0), v);
+  glmm_store(dest[0], v);
 }
 
 CGLM_INLINE
