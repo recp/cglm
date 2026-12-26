@@ -163,6 +163,24 @@ glm_mat3_mul(CGLM_CONST mat3 m1, CGLM_CONST mat3 m2, mat3 dest) {
 #elif defined( __SSE__ ) || defined( __SSE2__ )
   glm_mat3_mul_sse2(m1, m2, dest);
 #elif defined(CGLM_NEON_FP)
+#  if CGLM_ARM64 && defined(__APPLE__) && defined(__clang__)
+  /* avoid packing and unpacking a temporary between inlined operations */
+  if (__builtin_object_size(dest, 0) == sizeof(mat3)
+      || (__builtin_constant_p(dest == m1 || dest == m2)
+          && (dest == m1 || dest == m2))) {
+    mat3 t;
+    int  i, j;
+
+    for (i = 0; i < 3; i++) {
+      for (j = 0; j < 3; j++) {
+        t[i][j] = fmaf(m1[2][j], m2[i][2],
+                       fmaf(m1[1][j], m2[i][1], m1[0][j] * m2[i][0]));
+      }
+    }
+    glm_mat3_copy(t, dest);
+    return;
+  }
+#  endif
   glm_mat3_mul_neon(m1, m2, dest);
 #else
   float a00 = m1[0][0], a01 = m1[0][1], a02 = m1[0][2],

@@ -361,6 +361,20 @@ TEST_IMPL(GLM_PREFIX, mat4_det) {
 
   ASSERT(test_eq(det1, det2))
 
+#if defined(CGLM_NEON_FP) && CGLM_ARM64 && !defined(CGLM_FAST_MATH)
+  /* equal columns and the two adjacent representable floats */
+  GLM(mat4_identity)(mat);
+  mat[0][0] = mat[1][0] = 0.1f;
+  mat[0][1] = mat[1][1] = 0.3f;
+  ASSERT(GLM(mat4_det)(mat) == 0.0f)
+
+  mat[1][1] = nextafterf(mat[0][1], 1.0f);
+  ASSERT(GLM(mat4_det)(mat) > 0.0f)
+
+  mat[1][1] = nextafterf(mat[0][1], 0.0f);
+  ASSERT(GLM(mat4_det)(mat) < 0.0f)
+#endif
+
   TEST_SUCCESS
 }
 
