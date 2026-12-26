@@ -16,13 +16,13 @@ int
 main(int argc, const char * argv[]) {
   test_entry_t *entry;
   test_status_t st;
+  double        elapsed, total = 0.0;
+  clock_t       start, end;
   int32_t       i, count, passed, failed, maxlen;
-  clock_t       start, end, elapsed, total;
   (void)argc;
   (void)argv;
 
-  passed = failed = maxlen  = 0;
-  total  = 0.0;
+  passed = failed = maxlen = 0;
   count  = sizeof(tests) / sizeof(tests[0]);
 
   fprintf(stderr, CYAN "\nWelcome to cglm tests ( " RESET);
@@ -51,7 +51,7 @@ main(int argc, const char * argv[]) {
     start   = clock();
     st      = entry->entry();
     end     = clock();
-    elapsed = (end - start) / CLOCKS_PER_SEC;
+    elapsed = (double)(end - start) / CLOCKS_PER_SEC;
     total  += elapsed;
 
     if (!st.status) {
@@ -70,7 +70,7 @@ main(int argc, const char * argv[]) {
       fprintf(stderr, GREEN  "  " OK_TEXT RESET " %-*s  ", maxlen, entry->name);
 
       if (elapsed > 0.01)
-        fprintf(stderr, YELLOW "%.2lus", elapsed);
+        fprintf(stderr, YELLOW "%.2fs", elapsed);
       else
         fprintf(stderr, "0");
 
@@ -85,7 +85,7 @@ main(int argc, const char * argv[]) {
   }
 
   fprintf(stderr,
-          CYAN "\ncglm test results (%0.2lus):\n" RESET
+          CYAN "\ncglm test results (%.2fs):\n" RESET
           "--------------------------\n"
 
           MAGENTA "%d" RESET " tests ran, "
