@@ -140,14 +140,16 @@ Currently tests are not available on Windows.
 Documentation (Sphinx):
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-**cglm** uses sphinx framework for documentation, it allows lot of formats for documentation. To see all options see sphinx build page:
-
-https://www.sphinx-doc.org/en/master/man/sphinx-build.html
-
-Example build:
+Install `Doxygen <https://www.doxygen.nl/download.html>`_ and make sure
+``doxygen`` is on your PATH. In a Python 3.12 virtual environment, run
 
 .. code-block:: bash
   :linenos:
 
   $ cd cglm/docs
-  $ sphinx-build source build
+  $ python -m pip install -r requirements.txt
+  $ sphinx-build -W --keep-going source build
+
+Open ``build/index.html`` in a browser. See the
+`Sphinx build options <https://www.sphinx-doc.org/en/master/man/sphinx-build.html>`_
+for other output formats.

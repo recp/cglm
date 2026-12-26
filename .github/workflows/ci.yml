@@ -538,7 +538,10 @@ jobs:
 
     - name: Install Dependencies
       working-directory: docs
-      run: python3 -m pip install -r requirements.txt
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends doxygen
+        python3 -m pip install -r requirements.txt
 
     - name: Build
       working-directory: docs

@@ -190,10 +190,14 @@ $ devenv cglm.sln /Build Release
 You can see test project in same visual studio solution file. It is enough to run that project to run tests.
 
 # Building the documentation
-First you need install Sphinx: http://www.sphinx-doc.org/en/master/usage/installation.html
-then:
+
+Install [Doxygen](https://www.doxygen.nl/download.html) and make sure
+`doxygen` is on your PATH. In a Python 3.12 virtual environment, run
+
 ```bash
 $ cd docs
-$ sphinx-build source build
+$ python -m pip install -r requirements.txt
+$ sphinx-build -W --keep-going source build
 ```
-it will compile docs into build folder, you can run index.html inside that function.
+
+Open `docs/build/index.html` in a browser.
