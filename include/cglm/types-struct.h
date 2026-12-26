@@ -53,8 +53,9 @@
 #  endif
 #endif
 
+/*! 2-component float vector */
 typedef union vec2s {
-  vec2 raw;
+  vec2 raw; /*!< contiguous components */
 #if CGLM_USE_ANONYMOUS_STRUCT
   struct {
     float x;
@@ -78,8 +79,9 @@ typedef union vec2s {
 #endif
 } vec2s;
 
+/*! 3-component float vector */
 typedef union vec3s {
-  vec3 raw;
+  vec3 raw; /*!< contiguous components */
 #if CGLM_USE_ANONYMOUS_STRUCT
   struct {
     float x;
@@ -95,8 +97,9 @@ typedef union vec3s {
 #endif
 } vec3s;
 
+/*! 2-component integer vector */
 typedef union ivec2s {
-  ivec2 raw;
+  ivec2 raw; /*!< contiguous components */
 #if CGLM_USE_ANONYMOUS_STRUCT
   struct {
     int x;
@@ -120,8 +123,9 @@ typedef union ivec2s {
 #endif
 } ivec2s;
 
+/*! 3-component integer vector */
 typedef union ivec3s {
-  ivec3 raw;
+  ivec3 raw; /*!< contiguous components */
 #if CGLM_USE_ANONYMOUS_STRUCT
   struct {
     int x;
@@ -137,8 +141,9 @@ typedef union ivec3s {
 #endif
 } ivec3s;
 
+/*! 4-component integer vector */
 typedef union ivec4s {
-  ivec4 raw;
+  ivec4 raw; /*!< contiguous components */
 #if CGLM_USE_ANONYMOUS_STRUCT
   struct {
     int x;
@@ -156,8 +161,9 @@ typedef union ivec4s {
 #endif
 } ivec4s;
 
+/*! 4-component float vector */
 typedef union CGLM_ALIGN_IF(16) vec4s {
-  vec4 raw;
+  vec4 raw; /*!< contiguous components */
 #if CGLM_USE_ANONYMOUS_STRUCT
   struct {
     float x;
@@ -175,8 +181,9 @@ typedef union CGLM_ALIGN_IF(16) vec4s {
 #endif
 } vec4s;
 
+/*! quaternion with the real component last */
 typedef union CGLM_ALIGN_IF(16) versors {
-  vec4 raw;
+  vec4 raw; /*!< components [x, y, z, w] */
 #if CGLM_USE_ANONYMOUS_STRUCT
   struct {
     float x;
@@ -192,9 +199,10 @@ typedef union CGLM_ALIGN_IF(16) versors {
 #endif
 } versors;
 
+/*! matrix with 2 columns and 2 rows */
 typedef union mat2s {
-  mat2  raw;
-  vec2s col[2];
+  mat2  raw; /*!< elements indexed by column, then row */
+  vec2s col[2]; /*!< column vectors */
 #if CGLM_USE_ANONYMOUS_STRUCT
   struct {
     float m00, m01;
@@ -203,9 +211,10 @@ typedef union mat2s {
 #endif
 } mat2s;
 
+/*! matrix with 2 columns and 3 rows */
 typedef union mat2x3s {
-  mat2x3 raw;
-  vec3s  col[2]; /* [col (2), row (3)] */
+  mat2x3 raw; /*!< elements indexed by column, then row */
+  vec3s  col[2]; /*!< column vectors */
 #if CGLM_USE_ANONYMOUS_STRUCT
   struct {
     float m00, m01, m02;
@@ -214,9 +223,10 @@ typedef union mat2x3s {
 #endif
 } mat2x3s;
 
+/*! matrix with 2 columns and 4 rows */
 typedef union mat2x4s {
-  mat2x4 raw;
-  vec4s  col[2]; /* [col (2), row (4)] */
+  mat2x4 raw; /*!< elements indexed by column, then row */
+  vec4s  col[2]; /*!< column vectors */
 #if CGLM_USE_ANONYMOUS_STRUCT
   struct {
     float m00, m01, m02, m03;
@@ -225,9 +235,10 @@ typedef union mat2x4s {
 #endif
 } mat2x4s;
 
+/*! matrix with 3 columns and 3 rows */
 typedef union mat3s {
-  mat3  raw;
-  vec3s col[3];
+  mat3  raw; /*!< elements indexed by column, then row */
+  vec3s col[3]; /*!< column vectors */
 #if CGLM_USE_ANONYMOUS_STRUCT
   struct {
     float m00, m01, m02;
@@ -237,9 +248,10 @@ typedef union mat3s {
 #endif
 } mat3s;
 
+/*! matrix with 3 columns and 2 rows */
 typedef union mat3x2s {
-  mat3x2 raw;
-  vec2s  col[3]; /* [col (3), row (2)] */
+  mat3x2 raw; /*!< elements indexed by column, then row */
+  vec2s  col[3]; /*!< column vectors */
 #if CGLM_USE_ANONYMOUS_STRUCT
   struct {
     float m00, m01;
@@ -249,9 +261,10 @@ typedef union mat3x2s {
 #endif
 } mat3x2s;
 
+/*! matrix with 3 columns and 4 rows */
 typedef union mat3x4s {
-  mat3x4 raw;
-  vec4s  col[3]; /* [col (3), row (4)] */
+  mat3x4 raw; /*!< elements indexed by column, then row */
+  vec4s  col[3]; /*!< column vectors */
 #if CGLM_USE_ANONYMOUS_STRUCT
   struct {
     float m00, m01, m02, m03;
@@ -261,9 +274,10 @@ typedef union mat3x4s {
 #endif
 } mat3x4s;
 
+/*! matrix with 4 columns and 4 rows */
 typedef union CGLM_ALIGN_MAT mat4s {
-  mat4  raw;
-  vec4s col[4];
+  mat4  raw; /*!< elements indexed by column, then row */
+  vec4s col[4]; /*!< column vectors */
 #if CGLM_USE_ANONYMOUS_STRUCT
   struct {
     float m00, m01, m02, m03;
@@ -274,9 +288,10 @@ typedef union CGLM_ALIGN_MAT mat4s {
 #endif
 } mat4s;
 
+/*! matrix with 4 columns and 2 rows */
 typedef union mat4x2s {
-  mat4x2 raw;
-  vec2s  col[4]; /* [col (4), row (2)] */
+  mat4x2 raw; /*!< elements indexed by column, then row */
+  vec2s  col[4]; /*!< column vectors */
 #if CGLM_USE_ANONYMOUS_STRUCT
   struct {
     float m00, m01;
@@ -287,9 +302,10 @@ typedef union mat4x2s {
 #endif
 } mat4x2s;
 
+/*! matrix with 4 columns and 3 rows */
 typedef union mat4x3s {
-  mat4x3 raw;
-  vec3s  col[4]; /* [col (4), row (3)] */
+  mat4x3 raw; /*!< elements indexed by column, then row */
+  vec3s  col[4]; /*!< column vectors */
 #if CGLM_USE_ANONYMOUS_STRUCT
   struct {
     float m00, m01, m02;
