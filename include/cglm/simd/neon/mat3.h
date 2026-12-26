@@ -28,33 +28,30 @@ glm_mat3_mul_neon(CGLM_CONST mat3 m1, CGLM_CONST mat3 m2, mat3 dest) {
   a2 = vextq_f32(a2, a2, 1);
 
   b0 = vld1q_f32(&m2[0][0]);
-  b1 = vld1q_f32(&m2[1][0]);
   b2 = vld1q_f32(&m2[1][2]);
 
 #if CGLM_ARM64
+  b1 = vld1q_dup_f32(&m2[1][1]);
+
   c0 = vmulq_laneq_f32(a0, b0, 0);
-  c1 = vmulq_laneq_f32(a0, b1, 0);
+  c1 = vmulq_laneq_f32(a0, b0, 3);
   c2 = vmulq_laneq_f32(a0, b2, 1);
 
   c0 = vfmaq_laneq_f32(c0, a1, b0, 1);
-  c1 = vfmaq_laneq_f32(c1, a1, b1, 1);
+  c1 = vfmaq_laneq_f32(c1, a1, b1, 0);
   c2 = vfmaq_laneq_f32(c2, a1, b2, 2);
 
   c0 = vfmaq_laneq_f32(c0, a2, b0, 2);
-  c1 = vfmaq_laneq_f32(c1, a2, b1, 2);
+  c1 = vfmaq_laneq_f32(c1, a2, b2, 0);
   c2 = vfmaq_laneq_f32(c2, a2, b2, 3);
 
-  /* Pack 9 output floats without overlapping writes or out-of-bounds stores:
-   * [d00, d01, d02, d10] -> bytes  0..15
-   * [d11, d12, d20, d21] -> bytes 16..31
-   * [d22]                -> bytes 32..35
-   */
+  /* match the right operand's 4 + 1 + 4 loads for in-place products */
   vst1q_f32(&dest[0][0], vcopyq_laneq_f32(c0, 3, c1, 0));
-  vst1q_f32(&dest[1][1],
-            vcombine_f32(vext_f32(vget_low_f32(c1), vget_high_f32(c1), 1),
-                         vget_low_f32(c2)));
-  vst1q_lane_f32(&dest[2][2], c2, 2);
+  vst1q_lane_f32(&dest[1][1], c1, 1);
+  vst1q_f32(&dest[1][2], vextq_f32(vextq_f32(c1, c1, 3), c2, 3));
 #else
+  b1 = vld1q_f32(&m2[1][0]);
+
   c0 = vmulq_f32(a0, glmm_splat_x(b0));
   c1 = vmulq_f32(a0, glmm_splat_x(b1));
   c2 = vmulq_f32(a0, glmm_splat_y(b2));
