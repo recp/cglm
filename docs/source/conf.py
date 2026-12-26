@@ -20,39 +20,61 @@
 # import sys
 # sys.path.insert(0, os.path.abspath('.'))
 
-import os
+import hashlib
+import shutil
 import subprocess
 from pathlib import Path
 
-# -- Generate Doxygen XML automatically on build --------
-def cglm_gen_xml(app):
-    src_folder = Path(app.srcdir).resolve().parents[1]
-    doxyfile_input = Path('%s/Doxyfile.in' % (app.srcdir))
-    doxyfile_output = Path('%s/Doxyfile' % (app.outdir))
+from sphinx.errors import ConfigError
 
-    replace_values = {
-        "@PROJECT_NAME@" : project,
-        "@PROJECT_ROOT@" : f'{src_folder}',
-        "@OUTPUT_DIRECTORY@" : f'{app.outdir}',
-    }
 
-    data = doxyfile_input.read_text(encoding="utf-8")
+def xml_manifest(xml):
+    return ''.join(f'{path.name} {path.stat().st_size}\n'
+                   for path in sorted(xml.glob('*.xml')))
 
-    for key, value in replace_values.items():
-        data = data.replace(key, value)
 
-    doxyfile_output.write_text(data, encoding="utf-8")
-    subprocess.run(["doxygen", "Doxyfile"], cwd=app.outdir, check=True)
+def cglm_gen_xml(app, config):
+    source = Path(app.srcdir)
+    include = source.parents[1] / 'include'
+    output = Path(app.doctreedir) / 'doxygen'
+    xml = output / 'xml'
+    stamp = output / 'inputs'
 
-    # -- Integrate Doxygen XML file -------------------------------------------------
-    app.config.breathe_projects = {
-        f'{project}': os.path.join(app.outdir, 'xml')
-    }
+    config.breathe_projects = {project: str(xml)}
+    config.breathe_default_project = project
 
-    app.config.breathe_default_project = f'{project}'
+    doxygen = shutil.which('doxygen')
+    if not doxygen:
+        raise ConfigError('Install Doxygen and make sure doxygen is on PATH.')
+
+    template = (source / 'Doxyfile.in').read_text(encoding='utf-8')
+    data = template.replace('@PROJECT_NAME@', project)
+    data = data.replace('@INPUT@', include.as_posix())
+    tool = Path(doxygen).stat()
+    digest = hashlib.sha256(data.encode())
+    digest.update(f'{doxygen}:{tool.st_size}:{tool.st_mtime_ns}'.encode())
+    for header in sorted(include.rglob('*.h')):
+        digest.update(header.relative_to(include).as_posix().encode())
+        digest.update(b'\0')
+        digest.update(header.read_bytes())
+
+    key = digest.hexdigest() + '\n'
+    if stamp.is_file() and stamp.read_text(encoding='utf-8') == key + xml_manifest(xml):
+        return
+
+    output.mkdir(parents=True, exist_ok=True)
+    stamp.unlink(missing_ok=True)
+    if xml.is_dir():
+        shutil.rmtree(xml)
+    subprocess.run([doxygen, '-'], input=data, text=True, cwd=output, check=True)
+    if not (xml / 'index.xml').is_file():
+        raise ConfigError('Doxygen did not generate xml/index.xml.')
+    stamp.write_text(key + xml_manifest(xml), encoding='utf-8')
+
 
 def setup(app):
-    app.connect("builder-inited", cglm_gen_xml)
+    app.connect('config-inited', cglm_gen_xml)
+
 
 # -- General configuration ------------------------------------------------
 
