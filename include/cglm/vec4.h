@@ -1091,13 +1091,36 @@ glm_vec4_clamp(vec4 v, float minVal, float maxVal) {
 CGLM_INLINE
 void
 glm_vec4_lerp(const vec4 from, const vec4 to, float t, vec4 dest) {
-  vec4 s, v;
+#if defined(__wasm__) && defined(__wasm_simd128__)
+  glmm_128 vf, vt;
 
-  /* from + s * (to - from) */
-  glm_vec4_broadcast(t, s);
-  glm_vec4_sub(to, from, v);
-  glm_vec4_mul(s, v, v);
-  glm_vec4_add(from, v, dest);
+  vf = glmm_load(from);
+  vt = glmm_load(to);
+  glmm_store(dest, glmm_fmadd(glmm_set1_rval(t),
+                              wasm_f32x4_sub(vt, vf),
+                              vf));
+#elif defined( __SSE__ ) || defined( __SSE2__ )
+  __m128 vf, vt;
+
+  vf = glmm_load(from);
+  vt = glmm_load(to);
+  glmm_store(dest, glmm_fmadd(glmm_set1_rval(t),
+                              _mm_sub_ps(vt, vf),
+                              vf));
+#elif defined(CGLM_NEON_FP)
+  float32x4_t vf, vt;
+
+  vf = glmm_load(from);
+  vt = glmm_load(to);
+  glmm_store(dest, glmm_fmadd(glmm_set1_rval(t),
+                              vsubq_f32(vt, vf),
+                              vf));
+#else
+  dest[0] = from[0] + t * (to[0] - from[0]);
+  dest[1] = from[1] + t * (to[1] - from[1]);
+  dest[2] = from[2] + t * (to[2] - from[2]);
+  dest[3] = from[3] + t * (to[3] - from[3]);
+#endif
 }
 
 /*!
@@ -1211,13 +1234,8 @@ glm_vec4_smoothstep(const vec4 edge0, const vec4 edge1, const vec4 x, vec4 dest)
 CGLM_INLINE
 void
 glm_vec4_smoothinterp(const vec4 from, const vec4 to, float t, vec4 dest) {
-  vec4 s, v;
-    
   /* from + smoothstep * (to - from) */
-  glm_vec4_broadcast(glm_smooth(t), s);
-  glm_vec4_sub(to, from, v);
-  glm_vec4_mul(s, v, v);
-  glm_vec4_add(from, v, dest);
+  glm_vec4_lerp(from, to, glm_smooth(t), dest);
 }
 
 /*!

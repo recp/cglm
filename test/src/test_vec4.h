@@ -877,21 +877,96 @@ TEST_IMPL(GLM_PREFIX, vec4_clamp) {
 }
 
 TEST_IMPL(GLM_PREFIX, vec4_lerp) {
-  vec4 v1 = {-100.0f, -200.0f, -10.0f, -10.0f};
-  vec4 v2 = {100.0f, 200.0f, 10.0f, 10.0f};
-  vec4 v3;
+  vec4 v1  = {-100.0f, -200.0f, -10.0f, -10.0f};
+  vec4 v2  = {100.0f, 200.0f, 10.0f, 10.0f};
+  vec4 v4  = {-1e20f, 2e20f, -1e-20f, 2e-20f};
+  vec4 v5  = {3e20f, -2e20f, 3e-20f, -2e-20f};
+  vec4 v6  = {1.25f, -3.5f, 7.75f, -15.125f};
+  vec4 v7  = {-2.75f, 4.5f, -0.25f, 0.875f};
+  vec4 v3, alias_from, alias_to, alias_both;
 
+  /* Exact endpoint t = 0 */
+  GLM(vec4_lerp)(v1, v2, 0.0f, v3);
+  ASSERT(v3[0] == v1[0])
+  ASSERT(v3[1] == v1[1])
+  ASSERT(v3[2] == v1[2])
+  ASSERT(v3[3] == v1[3])
+
+  /* Exact endpoint t = 1 */
+  GLM(vec4_lerp)(v1, v2, 1.0f, v3);
+  ASSERT(v3[0] == v2[0])
+  ASSERT(v3[1] == v2[1])
+  ASSERT(v3[2] == v2[2])
+  ASSERT(v3[3] == v2[3])
+
+  /* Exact midpoint t = 0.5 */
   GLM(vec4_lerp)(v1, v2, 0.5f, v3);
-  ASSERT(test_eq(v3[0], 0.0f))
-  ASSERT(test_eq(v3[1], 0.0f))
-  ASSERT(test_eq(v3[2], 0.0f))
-  ASSERT(test_eq(v3[3], 0.0f))
-  
+  ASSERT(v3[0] == 0.0f)
+  ASSERT(v3[1] == 0.0f)
+  ASSERT(v3[2] == 0.0f)
+  ASSERT(v3[3] == 0.0f)
+
+  /* Exact quarter / three-quarter points */
   GLM(vec4_lerp)(v1, v2, 0.75f, v3);
-  ASSERT(test_eq(v3[0], 50.0f))
-  ASSERT(test_eq(v3[1], 100.0f))
-  ASSERT(test_eq(v3[2], 5.0f))
-  ASSERT(test_eq(v3[3], 5.0f))
+  ASSERT(v3[0] == 50.0f)
+  ASSERT(v3[1] == 100.0f)
+  ASSERT(v3[2] == 5.0f)
+  ASSERT(v3[3] == 5.0f)
+
+  /* Extrapolation (t < 0 and t > 1) */
+  GLM(vec4_lerp)(v1, v2, -0.5f, v3);
+  ASSERT(v3[0] == -200.0f)
+  ASSERT(v3[1] == -400.0f)
+  ASSERT(v3[2] == -20.0f)
+  ASSERT(v3[3] == -20.0f)
+
+  GLM(vec4_lerp)(v1, v2, 1.5f, v3);
+  ASSERT(v3[0] == 200.0f)
+  ASSERT(v3[1] == 400.0f)
+  ASSERT(v3[2] == 20.0f)
+  ASSERT(v3[3] == 20.0f)
+
+  /* Aliasing: dest == from, dest == to, dest == from == to */
+  glm_vec4_copy(v6, alias_from);
+  glm_vec4_copy(v7, alias_to);
+  glm_vec4_copy(v6, alias_both);
+  GLM(vec4_lerp)(v6, v7, 0.25f, v3);
+  GLM(vec4_lerp)(alias_from, v7, 0.25f, alias_from);
+  GLM(vec4_lerp)(v6, alias_to, 0.25f, alias_to);
+  GLM(vec4_lerp)(alias_both, alias_both, 0.25f, alias_both);
+
+  ASSERT(alias_from[0] == v3[0] && v3[0] == 0.25f)
+  ASSERT(alias_from[1] == v3[1] && v3[1] == -1.5f)
+  ASSERT(alias_from[2] == v3[2] && v3[2] == 5.75f)
+  ASSERT(alias_from[3] == v3[3] && v3[3] == -11.125f)
+
+  ASSERT(alias_to[0] == v3[0])
+  ASSERT(alias_to[1] == v3[1])
+  ASSERT(alias_to[2] == v3[2])
+  ASSERT(alias_to[3] == v3[3])
+
+  ASSERT(alias_both[0] == v6[0])
+  ASSERT(alias_both[1] == v6[1])
+  ASSERT(alias_both[2] == v6[2])
+  ASSERT(alias_both[3] == v6[3])
+
+  /* Negative and extreme magnitudes */
+  GLM(vec4_lerp)(v4, v5, 0.5f, v3);
+  ASSERT(test_eq_th(v3[0], 1e20f, 1e14f))
+  ASSERT(v3[1] == 0.0f)
+  ASSERT(test_eq_th(v3[2], 1e-20f, 1e-26f))
+  ASSERT(v3[3] == 0.0f)
+
+  /* Non-dyadic interpolant against binary64 reference */
+  GLM(vec4_lerp)(v6, v7, 0.3f, v3);
+  ASSERT(test_eq_th(v3[0],
+    (float)((double)v6[0] + 0.3 * ((double)v7[0] - (double)v6[0])), 1e-6f))
+  ASSERT(test_eq_th(v3[1],
+    (float)((double)v6[1] + 0.3 * ((double)v7[1] - (double)v6[1])), 1e-6f))
+  ASSERT(test_eq_th(v3[2],
+    (float)((double)v6[2] + 0.3 * ((double)v7[2] - (double)v6[2])), 1e-6f))
+  ASSERT(test_eq_th(v3[3],
+    (float)((double)v6[3] + 0.3 * ((double)v7[3] - (double)v6[3])), 1e-6f))
 
   TEST_SUCCESS
 }
@@ -1133,25 +1208,38 @@ TEST_IMPL(GLM_PREFIX, vec4_smoothinterp) {
   vec4 e2_1 = {100.0f, -200.0f, -10.0f, -10.0f};
   vec4 e3_0 = {-12.0f, 100.0f, 0.0f, 0.0f};
   vec4 e3_1 = {100.0f, 200.0f, 10.0f, 10.0f};
-  vec4 v2;
+  vec4 v2, alias_from, alias_to;
 
   GLM(vec4_smoothinterp)(e1_0, e1_1, 0.5f, v2);
-  ASSERT(v2[0] >= e1_0[0] && v2[0] <= e1_1[0])
-  ASSERT(v2[1] >= e1_0[1] && v2[1] <= e1_1[1])
-  ASSERT(v2[2] >= e1_0[2] && v2[2] <= e1_1[2])
-  ASSERT(v2[3] >= e1_0[3] && v2[3] <= e1_1[3])
-  
+  ASSERT(v2[0] == -25.0f)
+  ASSERT(v2[1] == 5.0f)
+  ASSERT(v2[2] == 4.5f)
+  ASSERT(v2[3] == 4.5f)
+
   GLM(vec4_smoothinterp)(e2_0, e2_1, 0.5f, v2);
   ASSERT(v2[0] >= e2_0[0] && v2[0] <= e2_1[0])
   ASSERT(v2[1] >= e2_0[1] && v2[1] <= e2_1[1])
   ASSERT(v2[2] >= e2_0[2] && v2[2] <= e2_1[2])
   ASSERT(v2[3] >= e2_0[3] && v2[3] <= e2_1[3])
-  
+
+  GLM(vec4_smoothinterp)(e3_0, e3_1, 0.0f, v2);
+  ASSERT(v2[0] == e3_0[0] && v2[1] == e3_0[1]
+         && v2[2] == e3_0[2] && v2[3] == e3_0[3])
+
   GLM(vec4_smoothinterp)(e3_0, e3_1, 1.0f, v2);
-  ASSERT(v2[0] >= e3_0[0] && v2[0] <= e3_1[0])
-  ASSERT(v2[1] >= e3_0[1] && v2[1] <= e3_1[1])
-  ASSERT(v2[2] >= e3_0[2] && v2[2] <= e3_1[2])
-  ASSERT(v2[3] >= e3_0[3] && v2[3] <= e3_1[3])
+  ASSERT(v2[0] == e3_1[0] && v2[1] == e3_1[1]
+         && v2[2] == e3_1[2] && v2[3] == e3_1[3])
+
+  /* Aliasing: dest == from and dest == to */
+  glm_vec4_copy(e1_0, alias_from);
+  glm_vec4_copy(e1_1, alias_to);
+  GLM(vec4_smoothinterp)(e1_0, e1_1, 0.5f, v2);
+  GLM(vec4_smoothinterp)(alias_from, e1_1, 0.5f, alias_from);
+  GLM(vec4_smoothinterp)(e1_0, alias_to, 0.5f, alias_to);
+  ASSERT(alias_from[0] == v2[0] && alias_from[1] == v2[1]
+         && alias_from[2] == v2[2] && alias_from[3] == v2[3])
+  ASSERT(alias_to[0] == v2[0] && alias_to[1] == v2[1]
+         && alias_to[2] == v2[2] && alias_to[3] == v2[3])
 
   TEST_SUCCESS
 }
