@@ -24,9 +24,12 @@
  */
 
 /*!
- * @brief normalizes a plane
+ * @brief normalizes a plane in place
  *
- * @param[in, out] plane plane to normalize
+ * Divides all four coefficients by the length of the normal.
+ * If the length is less than FLT_EPSILON, sets all coefficients to zero.
+ *
+ * @param[in, out] plane coefficients of the plane
  */
 CGLM_INLINE
 void

@@ -261,3 +261,4 @@ todo_include_todos = True
 # -- Options for the C domain ------------------------------------------------
 
 c_id_attributes = ['__restrict']
+breathe_domain_by_extension = {'h': 'c'}

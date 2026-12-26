@@ -5,14 +5,15 @@ plane
 
 Header: cglm/plane.h
 
-Plane extract functions are in frustum header and documented
-in :doc:`frustum` page.
+See :doc:`frustum` for functions that extract planes from a view-projection matrix.
 
 **Definition of plane:**
 
 Plane equation:  **Ax + By + Cz + D = 0**
 
-Plan is stored in **vec4** as **[A, B, C, D]**. (A, B, C) is normal and D is distance
+A **vec4** stores the coefficients **[A, B, C, D]**. The first three
+components form the plane normal. For a unit normal, **D** is the signed
+distance from the plane to the origin.
 
 Table of contents (click to go):
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -25,9 +26,4 @@ Functions:
 Functions documentation
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-.. c:function:: void  glm_plane_normalize(vec4 plane)
-
-    | normalizes a plane
-
-    Parameters:
-      | *[in, out]*  **plane**  pnale to normalize
+.. doxygenfunction:: glm_plane_normalize
