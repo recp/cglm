@@ -5,6 +5,10 @@
  * Full license can be found in the LICENSE file
  */
 
+#ifndef cglm_affine_h
+#  include "affine.h"
+#endif
+
 #ifndef cglm_affine_post_h
 #define cglm_affine_post_h
 

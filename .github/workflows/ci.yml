@@ -7,6 +7,17 @@ on:
     branches: [ "master" ]
 
 jobs:
+  check_headers:
+    name: Standalone headers
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Compile public headers separately
+      run: |
+        headers=(include/cglm/*.h include/cglm/struct/*.h include/cglm/call/*.h)
+        clang -x c -std=c99 -Werror -fsyntax-only "${headers[@]}"
+        clang -x c++ -std=c++17 -Werror -fsyntax-only "${headers[@]}"
+
   build_autotools:
     name: Autotools / ${{ matrix.os }} / ${{ matrix.simd }}
     runs-on: ${{ matrix.os }}
