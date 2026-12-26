@@ -183,7 +183,8 @@ glm_vec2_isvalid(const vec2 v) {
  *
  * Important: It returns 0 for zero/NaN input
  *
- * @param v vector
+ * @param[in]  v    input vector
+ * @param[out] dest sign of each component
  */
 CGLM_INLINE
 void

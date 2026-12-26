@@ -397,7 +397,8 @@ glm_quat_imag(const versor q, vec3 dest) {
 /*!
  * @brief returns normalized imaginary part of quaternion
  *
- * @param[in]   q    quaternion
+ * @param[in]  q    quaternion
+ * @param[out] dest normalized imaginary part
  */
 CGLM_INLINE
 void

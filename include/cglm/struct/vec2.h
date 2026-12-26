@@ -350,7 +350,8 @@ glms_vec2_(divs)(vec2s a, float s) {
  *
  * @param[in]  a    vector 1
  * @param[in]  b    vector 2
- * @returns         dest += (a + b)
+ * @param[in]  dest initial accumulator
+ * @returns         dest + (a + b)
  */
 CGLM_INLINE
 vec2s
@@ -366,7 +367,8 @@ glms_vec2_(addadd)(vec2s a, vec2s b, vec2s dest) {
  *
  * @param[in]  a    vector 1
  * @param[in]  b    vector 2
- * @returns         dest += (a + b)
+ * @param[in]  dest initial accumulator
+ * @returns         dest + (a - b)
  */
 CGLM_INLINE
 vec2s
@@ -382,7 +384,8 @@ glms_vec2_(subadd)(vec2s a, vec2s b, vec2s dest) {
  *
  * @param[in]  a    vector 1
  * @param[in]  b    vector 2
- * @returns         dest += (a * b)
+ * @param[in]  dest initial accumulator
+ * @returns         dest + (a * b)
  */
 CGLM_INLINE
 vec2s
@@ -398,7 +401,8 @@ glms_vec2_(muladd)(vec2s a, vec2s b, vec2s dest) {
  *
  * @param[in]  a    vector
  * @param[in]  s    scalar
- * @returns         dest += (a * b)
+ * @param[in]  dest initial accumulator
+ * @returns         dest + (a * s)
  */
 CGLM_INLINE
 vec2s
@@ -414,7 +418,8 @@ glms_vec2_(muladds)(vec2s a, float s, vec2s dest) {
  *
  * @param[in]  a    vector 1
  * @param[in]  b    vector 2
- * @returns         dest += max(a, b)
+ * @param[in]  dest initial accumulator
+ * @returns         dest + max(a, b)
  */
 CGLM_INLINE
 vec2s
@@ -430,7 +435,8 @@ glms_vec2_(maxadd)(vec2s a, vec2s b, vec2s dest) {
  *
  * @param[in]  a    vector 1
  * @param[in]  b    vector 2
- * @returns         dest += min(a, b)
+ * @param[in]  dest initial accumulator
+ * @returns         dest + min(a, b)
  */
 CGLM_INLINE
 vec2s
@@ -446,7 +452,8 @@ glms_vec2_(minadd)(vec2s a, vec2s b, vec2s dest) {
  *
  * @param[in]  a    vector 1
  * @param[in]  b    vector 2
- * @returns         dest -= (a - b)
+ * @param[in]  dest initial accumulator
+ * @returns         dest - (a - b)
  */
 CGLM_INLINE
 vec2s
@@ -462,7 +469,8 @@ glms_vec2_(subsub)(vec2s a, vec2s b, vec2s dest) {
  *
  * @param[in]  a    vector 1
  * @param[in]  b    vector 2
- * @returns         dest -= (a + b)
+ * @param[in]  dest initial accumulator
+ * @returns         dest - (a + b)
  */
 CGLM_INLINE
 vec2s
@@ -478,7 +486,8 @@ glms_vec2_(addsub)(vec2s a, vec2s b, vec2s dest) {
  *
  * @param[in]  a    vector 1
  * @param[in]  b    vector 2
- * @returns         dest -= (a * b)
+ * @param[in]  dest initial accumulator
+ * @returns         dest - (a * b)
  */
 CGLM_INLINE
 vec2s
@@ -494,7 +503,8 @@ glms_vec2_(mulsub)(vec2s a, vec2s b, vec2s dest) {
  *
  * @param[in]  a    vector
  * @param[in]  s    scalar
- * @returns         dest -= (a * b)
+ * @param[in]  dest initial accumulator
+ * @returns         dest - (a * s)
  */
 CGLM_INLINE
 vec2s
@@ -510,7 +520,8 @@ glms_vec2_(mulsubs)(vec2s a, float s, vec2s dest) {
  *
  * @param[in]  a    vector 1
  * @param[in]  b    vector 2
- * @returns         dest -= max(a, b)
+ * @param[in]  dest initial accumulator
+ * @returns         dest - max(a, b)
  */
 CGLM_INLINE
 vec2s
@@ -526,7 +537,8 @@ glms_vec2_(maxsub)(vec2s a, vec2s b, vec2s dest) {
  *
  * @param[in]  a    vector 1
  * @param[in]  b    vector 2
- * @returns         dest -= min(a, b)
+ * @param[in]  dest initial accumulator
+ * @returns         dest - min(a, b)
  */
 CGLM_INLINE
 vec2s
@@ -712,8 +724,8 @@ glms_vec2_(make)(const float * __restrict src) {
 /*!
  * @brief reflection vector using an incident ray and a surface normal
  *
- * @param[in]  I    incident vector
- * @param[in]  N    normalized normal vector
+ * @param[in]  v    incident vector
+ * @param[in]  n    unit surface normal
  * @returns reflection result
  */
 CGLM_INLINE

@@ -108,7 +108,7 @@ glms_aabb2d_(crop_until)(vec2s aabb[2],
 /*!
  * @brief invalidate AABB min and max values
  *
- * @param[in, out]  aabb bounding box
+ * @param[out] box bounding box
  */
 CGLM_INLINE
 void
@@ -147,8 +147,8 @@ glms_aabb2d_(diag)(vec2s aabb[2]) {
 /*!
  * @brief size of aabb
  *
- * @param[in]  aabb bounding aabb
- * @param[out]  dest size
+ * @param[in] aabb bounding box
+ * @returns width and height
  */
 CGLM_INLINE
 vec2s
@@ -207,7 +207,7 @@ glms_aabb2d_(aabb)(vec2s aabb[2], vec2s other[2]) {
  * Solid Box - Solid Sphere test.
  *
  * @param[in]   aabb   solid bounding box
- * @param[in]   s      solid sphere
+ * @param[in]   c      circle center and radius [x, y, r]
  */
 CGLM_INLINE
 bool
@@ -236,7 +236,7 @@ glms_aabb2d_(point)(vec2s aabb[2], vec2s point) {
 /*!
  * @brief check if AABB contains other AABB
  *
- * @param[in]   box    bounding box
+ * @param[in]   aabb   bounding box
  * @param[in]   other  other bounding box
  */
 CGLM_INLINE

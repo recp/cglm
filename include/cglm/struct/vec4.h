@@ -437,7 +437,8 @@ glms_vec4_(divs)(vec4s v, float s) {
  *
  * @param[in]  a    vector 1
  * @param[in]  b    vector 2
- * @returns         dest += (a + b)
+ * @param[in]  dest initial accumulator
+ * @returns         dest + (a + b)
  */
 CGLM_INLINE
 vec4s
@@ -453,7 +454,8 @@ glms_vec4_(addadd)(vec4s a, vec4s b, vec4s dest) {
  *
  * @param[in]  a    vector 1
  * @param[in]  b    vector 2
- * @returns         dest += (a - b)
+ * @param[in]  dest initial accumulator
+ * @returns         dest + (a - b)
  */
 CGLM_INLINE
 vec4s
@@ -469,7 +471,8 @@ glms_vec4_(subadd)(vec4s a, vec4s b, vec4s dest) {
  *
  * @param[in]  a    vector 1
  * @param[in]  b    vector 2
- * @returns         dest += (a * b)
+ * @param[in]  dest initial accumulator
+ * @returns         dest + (a * b)
  */
 CGLM_INLINE
 vec4s
@@ -485,7 +488,8 @@ glms_vec4_(muladd)(vec4s a, vec4s b, vec4s dest) {
  *
  * @param[in]  a    vector
  * @param[in]  s    scalar
- * @returns         dest += (a * b)
+ * @param[in]  dest initial accumulator
+ * @returns         dest + (a * s)
  */
 CGLM_INLINE
 vec4s
@@ -501,7 +505,8 @@ glms_vec4_(muladds)(vec4s a, float s, vec4s dest) {
  *
  * @param[in]  a    vector 1
  * @param[in]  b    vector 2
- * @returns         dest += max(a, b)
+ * @param[in]  dest initial accumulator
+ * @returns         dest + max(a, b)
  */
 CGLM_INLINE
 vec4s
@@ -517,7 +522,8 @@ glms_vec4_(maxadd)(vec4s a, vec4s b, vec4s dest) {
  *
  * @param[in]  a    vector 1
  * @param[in]  b    vector 2
- * @returns         dest += min(a, b)
+ * @param[in]  dest initial accumulator
+ * @returns         dest + min(a, b)
  */
 CGLM_INLINE
 vec4s
@@ -533,7 +539,8 @@ glms_vec4_(minadd)(vec4s a, vec4s b, vec4s dest) {
  *
  * @param[in]  a    vector 1
  * @param[in]  b    vector 2
- * @returns         dest -= (a + b)
+ * @param[in]  dest initial accumulator
+ * @returns         dest - (a - b)
  */
 CGLM_INLINE
 vec4s
@@ -549,7 +556,8 @@ glms_vec4_(subsub)(vec4s a, vec4s b, vec4s dest) {
  *
  * @param[in]  a    vector 1
  * @param[in]  b    vector 2
- * @returns         dest -= (a + b)
+ * @param[in]  dest initial accumulator
+ * @returns         dest - (a + b)
  */
 CGLM_INLINE
 vec4s
@@ -565,7 +573,8 @@ glms_vec4_(addsub)(vec4s a, vec4s b, vec4s dest) {
  *
  * @param[in]  a    vector 1
  * @param[in]  b    vector 2
- * @returns         dest -= (a * b)
+ * @param[in]  dest initial accumulator
+ * @returns         dest - (a * b)
  */
 CGLM_INLINE
 vec4s
@@ -581,7 +590,8 @@ glms_vec4_(mulsub)(vec4s a, vec4s b, vec4s dest) {
  *
  * @param[in]  a    vector
  * @param[in]  s    scalar
- * @returns         dest -= (a * b)
+ * @param[in]  dest initial accumulator
+ * @returns         dest - (a * s)
  */
 CGLM_INLINE
 vec4s
@@ -597,7 +607,8 @@ glms_vec4_(mulsubs)(vec4s a, float s, vec4s dest) {
  *
  * @param[in]  a    vector 1
  * @param[in]  b    vector 2
- * @returns         dest -= max(a, b)
+ * @param[in]  dest initial accumulator
+ * @returns         dest - max(a, b)
  */
 CGLM_INLINE
 vec4s
@@ -613,7 +624,8 @@ glms_vec4_(maxsub)(vec4s a, vec4s b, vec4s dest) {
  *
  * @param[in]  a    vector 1
  * @param[in]  b    vector 2
- * @returns         dest -= min(a, b)
+ * @param[in]  dest initial accumulator
+ * @returns         dest - min(a, b)
  */
 CGLM_INLINE
 vec4s

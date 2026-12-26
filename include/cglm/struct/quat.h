@@ -586,9 +586,10 @@ glms_quat_(rotate)(mat4s m, versors q) {
 /*!
  * @brief rotate existing transform matrix using quaternion at pivot point
  *
- * @param[in, out]   m     existing transform matrix
- * @param[in]        q     quaternion
- * @returns pivot
+ * @param[in]  m      existing transform matrix
+ * @param[in]  q      quaternion
+ * @param[in]  pivot  center of rotation
+ * @returns rotated transform matrix
  */
 CGLM_INLINE
 mat4s
@@ -605,8 +606,9 @@ glms_quat_(rotate_at)(mat4s m, versors q, vec3s pivot) {
  * this should work faster than glm_quat_rotate_at because it reduces
  * one glm_translate.
  *
- * @param[in]   q     quaternion
- * @returns pivot
+ * @param[in]  q      quaternion
+ * @param[in]  pivot  center of rotation
+ * @returns rotation matrix about the pivot
  */
 CGLM_INLINE
 mat4s

@@ -218,7 +218,8 @@ glm_vec3_isvalid(const vec3 v) {
  *
  * Important: It returns 0 for zero/NaN input
  *
- * @param v vector
+ * @param[in]  v    input vector
+ * @param[out] dest sign of each component
  */
 CGLM_INLINE
 void
