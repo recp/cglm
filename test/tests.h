@@ -451,10 +451,12 @@ TEST_DECLARE(euler)
 /* ray */
 TEST_DECLARE(glm_ray_triangle)
 TEST_DECLARE(glm_ray_sphere)
+TEST_DECLARE(glm_ray_aabb)
 TEST_DECLARE(glm_ray_at)
 
 TEST_DECLARE(glmc_ray_triangle)
 TEST_DECLARE(glmc_ray_sphere)
+TEST_DECLARE(glmc_ray_aabb)
 TEST_DECLARE(glmc_ray_at)
 
 /* quat */
@@ -1250,6 +1252,7 @@ TEST_DECLARE(glmc_ivec4_clamp)
 TEST_DECLARE(glmc_ivec4_abs)
 
 /* structs */
+TEST_DECLARE(ray_aabbs)
 TEST_DECLARE(pickmatrixs)
 TEST_DECLARE(eulers_handed)
 TEST_DECLARE(perspectives_infinite)
@@ -1720,10 +1723,12 @@ TEST_LIST {
   /* ray */
   TEST_ENTRY(glm_ray_triangle)
   TEST_ENTRY(glm_ray_sphere)
+  TEST_ENTRY(glm_ray_aabb)
   TEST_ENTRY(glm_ray_at)
 
   TEST_ENTRY(glmc_ray_triangle)
   TEST_ENTRY(glmc_ray_sphere)
+  TEST_ENTRY(glmc_ray_aabb)
   TEST_ENTRY(glmc_ray_at)
 
   /* quat */
@@ -2517,6 +2522,7 @@ TEST_LIST {
   TEST_ENTRY(glmc_ivec4_abs)
 
   /* structs */
+  TEST_ENTRY(ray_aabbs)
   TEST_ENTRY(pickmatrixs)
   TEST_ENTRY(eulers_handed)
   TEST_ENTRY(perspectives_infinite)

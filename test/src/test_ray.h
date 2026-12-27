@@ -55,6 +55,49 @@ TEST_IMPL(GLM_PREFIX, ray_sphere) {
   TEST_SUCCESS
 }
 
+TEST_IMPL(GLM_PREFIX, ray_aabb) {
+  vec3  box[2] = {{-1.0f, -1.0f, -1.0f}, {1.0f, 1.0f, 1.0f}};
+  vec3  origin = {-3.0f, 0.0f, 0.0f};
+  vec3  dir    = { 2.0f, 0.0f, 0.0f};
+  float t1, t2;
+
+  /* Parameters are relative to the supplied direction. */
+  ASSERT(GLM(ray_aabb)(origin, dir, box, &t1, &t2));
+  ASSERT(t1 == 1.0f && t2 == 2.0f);
+
+  /* A parallel ray can run along a face, but not outside it. */
+  origin[1] = 1.0f;
+  dir[1] = -0.0f;
+  ASSERT(GLM(ray_aabb)(origin, dir, box, NULL, NULL));
+  origin[1] = 2.0f;
+  ASSERT(!GLM(ray_aabb)(origin, dir, box, &t1, &t2));
+  ASSERT(t1 == 1.0f && t2 == 2.0f);
+
+  /* Touching just one edge still counts as a hit. */
+  origin[1] = 1.0f;
+  dir[0] = 1.0f;
+  dir[1] = -1.0f;
+  ASSERT(GLM(ray_aabb)(origin, dir, box, &t1, &t2));
+  ASSERT(t1 == 2.0f && t2 == 2.0f);
+  dir[1] = -2.0f;
+  ASSERT(!GLM(ray_aabb)(origin, dir, box, NULL, NULL));
+
+  /* The origin is inside, on the surface, then past the box. */
+  glm_vec3_zero(origin);
+  glm_vec3_zero(dir);
+  ASSERT(!GLM(ray_aabb)(origin, dir, box, NULL, NULL));
+  dir[2] = -1.0f;
+  ASSERT(GLM(ray_aabb)(origin, dir, box, &t1, &t2));
+  ASSERT(t1 == -1.0f && t2 == 1.0f);
+  origin[2] = -1.0f;
+  ASSERT(GLM(ray_aabb)(origin, dir, box, NULL, &t2));
+  ASSERT(t2 == 0.0f);
+  origin[2] = -2.0f;
+  ASSERT(!GLM(ray_aabb)(origin, dir, box, &t1, NULL));
+
+  TEST_SUCCESS
+}
+
 TEST_IMPL(GLM_PREFIX, ray_at) {
   vec3 origin    = {0.0f, 0.0f, 0.0f};
   vec3 direction = {1.0f, 1.0f, 1.0f};  /* Diagonal direction */

@@ -11,6 +11,7 @@
 #include "../common.h"
 #include "../types-struct.h"
 #include "../ray.h"
+#include "vec3.h"
 
 /* api definition */
 #define glms_ray_(NAME) CGLM_STRUCTAPI(ray, NAME)
@@ -65,6 +66,23 @@ glms_ray_(sphere)(vec3s origin,
                   float * __restrict t1,
                   float * __restrict t2) {
   return glm_ray_sphere(origin.raw, dir.raw, s.raw, t1, t2);
+}
+
+/*!
+ * @brief intersect a ray with a closed axis-aligned bounding box
+ * @see glm_ray_aabb
+ */
+CGLM_INLINE
+bool
+glms_ray_(aabb)(vec3s origin,
+                vec3s dir,
+                vec3s box[2],
+                float * __restrict t1,
+                float * __restrict t2) {
+  vec3 rawBox[2];
+
+  glms_vec3_(unpack)(rawBox, box, 2);
+  return glm_ray_aabb(origin.raw, dir.raw, rawBox, t1, t2);
 }
 
 /*!

@@ -18,6 +18,11 @@
                                  const vec4 s,
                                  float * __restrict t1,
                                  float * __restrict t2)
+ CGLM_INLINE bool glm_ray_aabb(const vec3 origin,
+                               const vec3 dir,
+                               CGLM_CONST vec3 box[2],
+                               float * __restrict t1,
+                               float * __restrict t2);
  CGLM_INLINE void glm_ray_at(const vec3 orig, const vec3 dir, float t, vec3 point);
 */
 
@@ -151,6 +156,63 @@ glm_ray_sphere(const vec3 origin,
     /* both intersections are behind the ray, no visible intersection */
     return false;
   }
+
+  return true;
+}
+
+/*!
+ * @brief intersect a ray with a closed axis-aligned bounding box
+ *
+ * The intersection points are origin + t * dir. If the ray starts inside
+ * the box, t1 is negative. A zero direction misses. On a miss neither
+ * output is modified.
+ *
+ * @param[in]  origin ray origin
+ * @param[in]  dir    ray direction, not necessarily normalized
+ * @param[in]  box    bounding box [min, max]
+ * @param[out] t1     entry parameter, or NULL
+ * @param[out] t2     exit parameter, or NULL
+ *
+ * @return true if the ray hits or touches the box at t >= 0
+ */
+CGLM_INLINE
+bool
+glm_ray_aabb(const vec3 origin,
+             const vec3 dir,
+             CGLM_CONST vec3 box[2],
+             float * __restrict t1,
+             float * __restrict t2) {
+  float tmin, tmax, a, b;
+  int   i, sign;
+
+  if (dir[0] == 0.0f && dir[1] == 0.0f && dir[2] == 0.0f)
+    return false;
+
+  tmin = -INFINITY;
+  tmax =  INFINITY;
+
+  for (i = 0; i < 3; i++) {
+    /* Parallel rays never cross either plane of this slab. */
+    if (dir[i] == 0.0f) {
+      if (origin[i] < box[0][i] || origin[i] > box[1][i])
+        return false;
+      continue;
+    }
+
+    sign = dir[i] < 0.0f;
+    a = (box[sign][i]     - origin[i]) / dir[i];
+    b = (box[1 - sign][i] - origin[i]) / dir[i];
+
+    tmin = glm_max(tmin, a);
+    tmax = glm_min(tmax, b);
+    if (tmin > tmax || tmax < 0.0f)
+      return false;
+  }
+
+  if (t1)
+    *t1 = tmin;
+  if (t2)
+    *t2 = tmax;
 
   return true;
 }
