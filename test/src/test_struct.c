@@ -7,6 +7,18 @@
 
 #include "test_common.h"
 
+TEST_IMPL(ray_aabbs) {
+  vec3s box[2] = {{{0.0f, 0.0f, 0.0f}}, {{1.0f, 2.0f, 3.0f}}};
+  vec3s origin = {{0.5f, 4.0f, 1.0f}};
+  vec3s dir    = {{0.0f, -1.0f, 0.0f}};
+  float t1, t2;
+
+  ASSERT(glms_ray_aabb(origin, dir, box, &t1, &t2));
+  ASSERT(t1 == 2.0f && t2 == 4.0f);
+
+  TEST_SUCCESS
+}
+
 TEST_IMPL(pickmatrixs) {
   mat4s m;
   vec4s vp = {{12.0f, 24.0f, 800.0f, 600.0f}};

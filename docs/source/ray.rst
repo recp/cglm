@@ -14,6 +14,7 @@ Functions:
 
 1. :c:func:`glm_ray_triangle`
 #. :c:func:`glm_ray_sphere`
+#. :c:func:`glm_ray_aabb`
 #. :c:func:`glm_ray_at`
 
 Functions documentation
@@ -54,6 +55,20 @@ Functions documentation
 
     Return:
       | whether there is intersection
+
+.. c:function:: bool glm_ray_aabb(const vec3 origin, const vec3 dir, \
+                                    const vec3 box[2], float *t1, float *t2)
+
+    Intersect a ray with a closed axis-aligned box. The first corner of
+    ``box`` holds the minimum coordinates and the second holds the maximum.
+
+    The ray hits if ``origin + t * dir`` lies in the box for any ``t >= 0``.
+    Touching a face, edge or corner counts as a hit. A zero direction misses.
+
+    On a hit, ``t1`` and ``t2`` receive the entry and exit parameters. The
+    entry parameter is negative when the origin is inside the box. The
+    parameters are distances along the line only for a unit direction.
+    Either output may be ``NULL``. A miss leaves both outputs unchanged.
 
 .. c:function:: bool  glm_ray_at(vec3 orig, vec3 dir, float t, vec3 point)
 
