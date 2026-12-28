@@ -179,6 +179,10 @@ TEST_IMPL(GLM_PREFIX, mat2_mulv) {
     ASSERT(test_eq(res[i], v[0] * mat[0][i] + v[1] * mat[1][i]))
   }
 
+  /* dest can be v */
+  GLM(mat2_mulv)(mat, v, v);
+  ASSERTIFY(test_assert_vec2_eq(res, v))
+
   TEST_SUCCESS
 }
 

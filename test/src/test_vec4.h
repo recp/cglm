@@ -1656,6 +1656,14 @@ TEST_IMPL(GLM_PREFIX, vec4_reflect) {
          fabsf(dest[2]) < 0.00001f &&
          fabsf(dest[3] - 0.0f) < 0.00001f); /* Expect reflection upwards */
 
+  /* w is kept, dest can be v */
+  vec4 I4 = {1.0f, 2.0f, 3.0f, 4.0f};
+  vec4 N4 = {0.0f, 1.0f, 0.0f, 2.0f};
+  GLM(vec4_reflect)(I4, N4, dest);
+  ASSERT(test_eq(dest[3], 4.0f))
+  GLM(vec4_reflect)(I4, N4, I4);
+  ASSERTIFY(test_assert_vec4_eq(I4, dest))
+
   TEST_SUCCESS
 }
 
