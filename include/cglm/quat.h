@@ -473,10 +473,13 @@ glm_quat_mul(const versor p, const versor q, versor dest) {
 #elif defined(CGLM_NEON_FP)
   glm_quat_mul_neon(p, q, dest);
 #else
-  dest[0] = p[3] * q[0] + p[0] * q[3] + p[1] * q[2] - p[2] * q[1];
-  dest[1] = p[3] * q[1] - p[0] * q[2] + p[1] * q[3] + p[2] * q[0];
-  dest[2] = p[3] * q[2] + p[0] * q[1] - p[1] * q[0] + p[2] * q[3];
-  dest[3] = p[3] * q[3] - p[0] * q[0] - p[1] * q[1] - p[2] * q[2];
+  float p0 = p[0], p1 = p[1], p2 = p[2], p3 = p[3],
+        q0 = q[0], q1 = q[1], q2 = q[2], q3 = q[3];
+
+  dest[0] = p3 * q0 + p0 * q3 + p1 * q2 - p2 * q1;
+  dest[1] = p3 * q1 - p0 * q2 + p1 * q3 + p2 * q0;
+  dest[2] = p3 * q2 + p0 * q1 - p1 * q0 + p2 * q3;
+  dest[3] = p3 * q3 - p0 * q0 - p1 * q1 - p2 * q2;
 #endif
 }
 

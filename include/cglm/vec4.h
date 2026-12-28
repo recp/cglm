@@ -1304,9 +1304,8 @@ glm_vec4_reflect(const vec4 v, const vec4 n, vec4 dest) {
 
   /* TODO: direct simd touch */
   glm_vec4_scale(n, 2.0f * glm_vec4_dot(v, n), temp);
+  temp[3] = 0.0f; /* keep w of v */
   glm_vec4_sub(v, temp, dest);
-
-  dest[3] = v[3];
 }
 
 /*!

@@ -509,6 +509,15 @@ TEST_IMPL(GLM_PREFIX, quat_mul) {
   ASSERT(test_eq(q3[2], q1[3] * q2[2] + q1[0] * q2[1] - q1[1] * q2[0] + q1[2] * q2[3]))
   ASSERT(test_eq(q3[3], q1[3] * q2[3] - q1[0] * q2[0] - q1[1] * q2[1] - q1[2] * q2[2]))
 
+  /* dest can be one of the operands */
+  glm_quat_copy(q1, q4);
+  GLM(quat_mul)(q4, q2, q4);
+  ASSERTIFY(test_assert_quat_eq(q3, q4))
+
+  glm_quat_copy(q2, q4);
+  GLM(quat_mul)(q1, q4, q4);
+  ASSERTIFY(test_assert_quat_eq(q3, q4))
+
   glm_quatv(q1, glm_rad(30.0f), v1);
   glm_quatv(q2, glm_rad(20.0f), v1);
   glm_quatv(q3, glm_rad(50.0f), v1);
