@@ -741,7 +741,7 @@ glm_quat_slerp(const versor from, const versor to, float t, versor dest) {
 
   /* LERP to avoid zero division */
   if (fabsf(sinTheta) < 0.001f) {
-    glm_quat_lerp(from, to, t, dest);
+    glm_quat_lerp(q1, to, t, dest);
     return;
   }
 
@@ -785,9 +785,12 @@ glm_quat_slerp_longest(const versor from, const versor to, float t, versor dest)
 
   sinTheta = sqrtf(1.0f - cosTheta * cosTheta);
 
-  /* LERP to avoid zero division */
+  /*
+    NLERP to avoid zero division, it takes the short path because the
+    direction of the long one is not well defined here
+   */
   if (fabsf(sinTheta) < 0.001f) {
-    glm_quat_lerp(from, to, t, dest);
+    glm_quat_nlerp(from, to, t, dest);
     return;
   }
 
