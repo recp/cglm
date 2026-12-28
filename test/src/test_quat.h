@@ -999,6 +999,49 @@ TEST_IMPL(GLM_PREFIX, quat_slerp) {
   TEST_SUCCESS
 }
 
+TEST_IMPL(GLM_PREFIX, quat_slerp_opposite_sign) {
+  versor q1, q2, q3, expected;
+  vec3   axis = {0.0f, 1.0f, 0.0f};
+  float  angles[] = {30.0f, 30.01f, 30.05f, 30.1f, 30.5f}, t;
+  int    i, j;
+
+  GLM(quatv)(q1, glm_rad(30.0f), axis);
+
+  /* q2 and -q2 are the same rotation */
+  for (i = 0; i < 5; i++) {
+    GLM(quatv)(q2, glm_rad(angles[i]), axis);
+    glm_vec4_negate(q2);
+
+    for (j = 0; j <= 4; j++) {
+      t = (float)j * 0.25f;
+      GLM(quatv)(expected, glm_rad(glm_lerp(30.0f, angles[i], t)), axis);
+
+      GLM(quat_slerp)(q1, q2, t, q3);
+      ASSERTIFY(test_assert_eqf(GLM(quat_norm)(q3), 1.0f))
+      ASSERTIFY(test_assert_eqf(fabsf(GLM(quat_dot)(q3, expected)), 1.0f))
+    }
+  }
+
+  TEST_SUCCESS
+}
+
+TEST_IMPL(GLM_PREFIX, quat_slerp_longest_opposite_sign) {
+  versor q1, q2, q3;
+  vec3   axis = {0.0f, 1.0f, 0.0f};
+  int    i;
+
+  GLM(quatv)(q1, glm_rad(30.0f), axis);
+  GLM(quatv)(q2, glm_rad(30.05f), axis);
+  glm_vec4_negate(q2);
+
+  for (i = 0; i <= 4; i++) {
+    GLM(quat_slerp_longest)(q1, q2, (float)i * 0.25f, q3);
+    ASSERTIFY(test_assert_eqf(GLM(quat_norm)(q3), 1.0f))
+  }
+
+  TEST_SUCCESS
+}
+
 TEST_IMPL(GLM_PREFIX, quat_look) {
   versor q1;
   vec3   v1 = {0.0f, 1.0f, 0.0f};
