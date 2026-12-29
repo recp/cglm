@@ -506,6 +506,77 @@ TEST_IMPL(GLM_PREFIX, spin) {
   TEST_SUCCESS
 }
 
+TEST_IMPL(GLM_PREFIX, rotated_affine) {
+  mat4 m, out, expected, rot;
+  mat4 original = {{2.0f, 0.0f, 0.0f, 0.0f},
+                   {0.0f, 3.0f, 0.0f, 0.0f},
+                   {0.0f, 0.0f, 4.0f, 0.0f},
+                   {1.0f, 2.0f, 3.0f, 1.0f}};
+  vec3 axes[3] = {{1.0f, 0.0f, 0.0f},
+                  {0.0f, 1.0f, 0.0f},
+                  {0.0f, 0.0f, 1.0f}};
+  void (*rotate[3])(CGLM_CONST mat4, float, mat4) = {
+    GLM(rotated_x), GLM(rotated_y), GLM(rotated_z)
+  };
+  int i;
+
+  for (i = 0; i < 3; i++) {
+    rotate[i](original, 0.0f, out);
+    ASSERTIFY(test_assert_mat4_eq(out, original))
+
+    glm_rotate_make(rot, GLM_PI_2f, axes[i]);
+    glm_mat4_mul(rot, original, expected);
+    glm_mat4_copy(original, m);
+    rotate[i](m, GLM_PI_2f, m);
+    ASSERTIFY(test_assert_mat4_eq(m, expected))
+  }
+
+  glm_rotate_make(rot, 0.3f, (vec3){1.0f, 2.0f, 3.0f});
+  glm_mat4_mul(rot, original, expected);
+  glm_mat4_copy(original, m);
+  GLM(rotated)(m, 0.3f, (vec3){1.0f, 2.0f, 3.0f});
+  ASSERTIFY(test_assert_mat4_eq(m, expected))
+
+  TEST_SUCCESS
+}
+
+TEST_IMPL(GLM_PREFIX, rotated_at) {
+  mat4 m, expected, rot;
+  mat4 original = {{2.0f, 0.0f, 0.0f, 0.0f},
+                   {0.0f, 3.0f, 0.0f, 0.0f},
+                   {0.0f, 0.0f, 4.0f, 0.0f},
+                   {2.0f, 0.0f, 3.0f, 1.0f}};
+  vec3 pivot = {1.0f, 0.0f, 0.0f};
+  vec3 axis = {0.0f, 0.0f, 1.0f};
+  vec3 oblique = {1.0f, 2.0f, 3.0f};
+
+  glm_mat4_copy(original, m);
+  GLM(rotated_at)(m, pivot, GLM_PI_2f, axis);
+  ASSERTIFY(test_assert_vec3_eq(m[3], (vec3){1.0f, 1.0f, 3.0f}))
+  GLM(rotate_atm)(rot, pivot, GLM_PI_2f, axis);
+  glm_mat4_mul(rot, original, expected);
+  ASSERTIFY(test_assert_mat4_eq(m, expected))
+
+  GLM(rotated_at)(m, pivot, -GLM_PI_2f, axis);
+  ASSERTIFY(test_assert_mat4_eq(m, original))
+
+  glm_translate_make(m, pivot);
+  GLM(rotated_at)(m, pivot, 0.3f, oblique);
+  ASSERTIFY(test_assert_vec3_eq(m[3], pivot))
+
+  glm_mat4_copy(original, m);
+  GLM(rotated_at)(m, pivot, 0.0f, oblique);
+  ASSERTIFY(test_assert_mat4_eq(m, original))
+
+  glm_mat4_copy(original, m);
+  GLM(rotated_at)(m, m[3], 0.3f, oblique);
+  GLM(rotate_atm)(rot, original[3], 0.3f, oblique);
+  glm_mat4_mul(rot, original, expected);
+  ASSERTIFY(test_assert_mat4_eq(m, expected))
+
+  TEST_SUCCESS
+}
+
 TEST_IMPL(GLM_PREFIX, spin_affine) {
   mat4 m, original = {{0.0f, 2.0f, 0.0f, 0.0f},
                       {-3.0f, 0.0f, 0.0f, 0.0f},
