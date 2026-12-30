@@ -42,9 +42,9 @@ Allocations:
 *cglm* doesn't alloc any memory on heap. So it doesn't provide any allocator.
 You must allocate memory yourself. You should alloc memory for out parameters too if you pass pointer of memory location. When allocating memory, don't forget that **vec4** and **mat4** require alignment.
 
-.. note:: Unaligned **vec4** and unaligned **mat4** operations will be supported in the future. Check todo list.
-   Because you may want to multiply a CGLM matrix with external matrix.
-   There is no guarantee that non-CGLM matrix is aligned. Unaligned types will have *u* prefix e.g. **umat4**
+.. note:: External vector and matrix data may not satisfy cglm's alignment
+   requirements. See :doc:`opt` for the **CGLM_ALL_UNALIGNED** option, its
+   limits, and the need to keep the same configuration across linked projects.
 
 Array vs Struct:
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -70,11 +70,11 @@ Function design:
 
 cglm provides a few way to call a function to do same operation.
 
-* Inline - *glm_, glm_u*
-* Pre-compiled - *glmc_, glmc_u*
+* Inline - *glm_*
+* Pre-compiled - *glmc_*
 
-For instance **glm_mat4_mul** is inline (all *glm_* functions are inline), to make it non-inline (pre-compiled),
-call it as **glmc_mat4_mul** from library, to use unaligned version use **glm_umat4_mul** (todo).
+For instance **glm_mat4_mul** is inline. To call the pre-compiled version,
+use **glmc_mat4_mul** from the library.
 
 Most functions have **dest** parameter for output. For instance mat4_mul func looks like this:
 
