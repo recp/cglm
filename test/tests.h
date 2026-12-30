@@ -544,6 +544,9 @@ TEST_DECLARE(glmc_quat_make)
 /* bezier */
 TEST_DECLARE(bezier)
 
+/* ease */
+TEST_DECLARE(ease_bounce_inout)
+
 /* vec2 */
 TEST_DECLARE(MACRO_GLM_VEC2_ONE_INIT)
 TEST_DECLARE(MACRO_GLM_VEC2_ZERO_INIT)
@@ -1812,6 +1815,9 @@ TEST_LIST {
 
   /* bezier */
   TEST_ENTRY(bezier)
+
+  /* ease */
+  TEST_ENTRY(ease_bounce_inout)
 
   /* vec2 */
   TEST_ENTRY(MACRO_GLM_VEC2_ONE_INIT)
