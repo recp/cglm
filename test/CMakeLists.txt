@@ -5,6 +5,7 @@ set(TESTFILES
   runner.c
   src/test_euler.c
   src/test_bezier.c
+  src/test_ease.c
   src/test_struct.c
   src/test_clamp.c
   src/test_common.c
