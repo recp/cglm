@@ -61,6 +61,7 @@
 
 #include "common.h"
 #include "util.h"
+#include <limits.h>
 
 #define GLM_IVEC3_ONE_INIT   {1, 1, 1}
 #define GLM_IVEC3_ZERO_INIT  {0, 0, 0}
@@ -160,7 +161,20 @@ glm_ivec3_norm2(const ivec3 v) {
 CGLM_INLINE
 int
 glm_ivec3_norm(const ivec3 v) {
-  return (int)sqrtf((float)glm_ivec3_norm2(v));
+  double x;
+  double y;
+  double z;
+  double d;
+
+  x = (double)v[0];
+  y = (double)v[1];
+  z = (double)v[2];
+  d = sqrt(x * x + y * y + z * z);
+
+  if (d >= (double)INT_MAX)
+    return INT_MAX;
+
+  return (int)d;
 }
 
 /*!
