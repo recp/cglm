@@ -83,6 +83,7 @@
     <ClInclude Include="..\test\src\test_project.h" />
     <ClInclude Include="..\test\src\test_quat.h" />
     <ClInclude Include="..\test\src\test_ray.h" />
+    <ClInclude Include="..\test\src\test_sphere.h" />
     <ClInclude Include="..\test\src\test_vec2.h" />
     <ClInclude Include="..\test\src\test_vec3.h" />
     <ClInclude Include="..\test\src\test_vec4.h" />

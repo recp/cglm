@@ -58,16 +58,27 @@ glm_sphere_transform(const vec4 s, CGLM_CONST mat4 m, vec4 dest) {
 CGLM_INLINE
 void
 glm_sphere_merge(const vec4 s1, const vec4 s2, vec4 dest) {
-  float dist, radii;
+  float dist, radii, t;
+  vec4  merged;
 
-  dist  = glm_vec3_distance(s1, s2);
-  radii = dist + s1[3] + s2[3];
+  dist = glm_vec3_distance(s1, s2);
 
-  radii = glm_max(radii, s1[3]);
-  radii = glm_max(radii, s2[3]);
+  /* one sphere contains the other: keep the larger one as is */
+  if (dist + glm_min(s1[3], s2[3]) <= glm_max(s1[3], s2[3])) {
+    glm_vec4_copy(s1[3] >= s2[3] ? s1 : s2, merged);
+  } else {
+    /* tight bounding sphere: its diameter spans both spheres, and its
+       center lies on the line between the two centers */
+    radii = (dist + s1[3] + s2[3]) * 0.5f;
+    t     = (radii - s1[3]) / dist;
 
-  glm_vec3_center(s1, s2, dest);
-  dest[3] = radii;
+    merged[0] = s1[0] + (s2[0] - s1[0]) * t;
+    merged[1] = s1[1] + (s2[1] - s1[1]) * t;
+    merged[2] = s1[2] + (s2[2] - s1[2]) * t;
+    merged[3] = radii;
+  }
+
+  glm_vec4_copy(merged, dest);
 }
 
 /*!

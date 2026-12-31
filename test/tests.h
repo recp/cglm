@@ -452,10 +452,12 @@ TEST_DECLARE(euler)
 TEST_DECLARE(glm_ray_triangle)
 TEST_DECLARE(glm_ray_sphere)
 TEST_DECLARE(glm_ray_at)
+TEST_DECLARE(glm_sphere_merge)
 
 TEST_DECLARE(glmc_ray_triangle)
 TEST_DECLARE(glmc_ray_sphere)
 TEST_DECLARE(glmc_ray_at)
+TEST_DECLARE(glmc_sphere_merge)
 
 /* quat */
 TEST_DECLARE(MACRO_GLM_QUAT_IDENTITY_INIT)
@@ -1721,10 +1723,12 @@ TEST_LIST {
   TEST_ENTRY(glm_ray_triangle)
   TEST_ENTRY(glm_ray_sphere)
   TEST_ENTRY(glm_ray_at)
+  TEST_ENTRY(glm_sphere_merge)
 
   TEST_ENTRY(glmc_ray_triangle)
   TEST_ENTRY(glmc_ray_sphere)
   TEST_ENTRY(glmc_ray_at)
+  TEST_ENTRY(glmc_sphere_merge)
 
   /* quat */
   TEST_ENTRY(MACRO_GLM_QUAT_IDENTITY_INIT)
