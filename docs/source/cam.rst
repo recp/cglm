@@ -153,7 +153,8 @@ Functions documentation
     | set up perspective projection matrix with infinite far plane
 
     The far plane is at infinity. The decomposition functions return
-    positive infinity for the far distance. A finite offset passed to
+    positive infinity for the far distance, or ``FLT_MAX`` if the compiler
+    assumes finite math (e.g. ``-ffast-math``). A finite offset passed to
     ``glm_persp_move_far`` leaves this matrix unchanged.
 
     Parameters:
