@@ -226,5 +226,80 @@ TEST_IMPL(GLM_PREFIX, frustum_infinite) {
     }
   }
 
+  /* Verify plane normalization edge cases: below/at FLT_EPSILON and zero */
+  {
+    mat4 deg;
+    vec4 deg_planes[6];
+    vec4 ref_planes[6];
+    mat4 t;
+
+    glm_mat4_zero(deg);
+    GLM(frustum_planes_no)(deg, deg_planes);
+    for (j = 0; j < 6; j++)
+      ASSERTIFY(test_assert_vec4_eq(deg_planes[j], GLM_VEC4_ZERO))
+
+    /* Normal lengths bracketing FLT_EPSILON across planes 0..5 */
+    deg[0][0] = FLT_EPSILON * 0.5f;  /* left/right norm < FLT_EPSILON */
+    deg[1][1] = FLT_EPSILON;         /* bottom/top norm == FLT_EPSILON */
+    deg[2][2] = FLT_EPSILON * 2.0f;  /* near/far norm > FLT_EPSILON */
+    deg[3][0] = 1.0f;
+    deg[3][1] = 2.0f;
+    deg[3][2] = 3.0f;
+    deg[3][3] = 0.0f;
+
+    GLM(frustum_planes_no)(deg, deg_planes);
+    glm_mat4_transpose_to(deg, t);
+    glm_vec4_add(t[3], t[0], ref_planes[0]);
+    glm_vec4_sub(t[3], t[0], ref_planes[1]);
+    glm_vec4_add(t[3], t[1], ref_planes[2]);
+    glm_vec4_sub(t[3], t[1], ref_planes[3]);
+    glm_vec4_add(t[3], t[2], ref_planes[4]);
+    glm_vec4_sub(t[3], t[2], ref_planes[5]);
+    for (j = 0; j < 6; j++) {
+      glm_plane_normalize(ref_planes[j]);
+      ASSERTIFY(test_assert_vec4_eq(deg_planes[j], ref_planes[j]))
+    }
+
+    /* Check ZO near-plane copy and far-plane sub with asymmetric matrix */
+    deg[0][3] = 0.25f;
+    deg[1][3] = -0.5f;
+    deg[2][3] = 0.75f;
+    deg[2][2] = 1.5f;
+    deg[3][3] = 1.0f;
+    GLM(frustum_planes_zo)(deg, deg_planes);
+    glm_mat4_transpose_to(deg, t);
+    glm_vec4_add(t[3], t[0], ref_planes[0]);
+    glm_vec4_sub(t[3], t[0], ref_planes[1]);
+    glm_vec4_add(t[3], t[1], ref_planes[2]);
+    glm_vec4_sub(t[3], t[1], ref_planes[3]);
+    glm_vec4_copy(t[2], ref_planes[4]);
+    glm_vec4_sub(t[3], t[2], ref_planes[5]);
+    for (j = 0; j < 6; j++) {
+      glm_plane_normalize(ref_planes[j]);
+      ASSERTIFY(test_assert_vec4_eq(deg_planes[j], ref_planes[j]))
+    }
+
+    /* Check non-standard nearZ (e.g. -0.5f) against generic clip-corner path */
+    {
+      vec4 custom_cs[8] = {
+        {-1.0f, -1.0f, -0.5f, 1.0f},
+        {-1.0f,  1.0f, -0.5f, 1.0f},
+        { 1.0f,  1.0f, -0.5f, 1.0f},
+        { 1.0f, -1.0f, -0.5f, 1.0f},
+        {-1.0f, -1.0f,  1.0f, 1.0f},
+        {-1.0f,  1.0f,  1.0f, 1.0f},
+        { 1.0f,  1.0f,  1.0f, 1.0f},
+        { 1.0f, -1.0f,  1.0f, 1.0f}
+      };
+      vec4 c_z[8], c_ref[8];
+
+      glm_mat4_inv(proj[0], inv);
+      glm_frustum_corners_z(inv, -0.5f, c_z);
+      glm_frustum_corners_from_clip(inv, custom_cs, c_ref);
+      for (j = 0; j < 8; j++)
+        ASSERTIFY(test_assert_vec4_eq(c_z[j], c_ref[j]))
+    }
+  }
+
   TEST_SUCCESS
 }
